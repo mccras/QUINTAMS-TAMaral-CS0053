@@ -1,0 +1,565 @@
+test_complete_and_empty_totals (tests.test_domain.CompletionRuleTests.test_complete_and_empty_totals) ... ERROR
+test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) ... 
+  test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=2, total=1) ... ERROR
+  test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=-1, total=5) ... ERROR
+  test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=0, total=-1) ... ERROR
+  test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=True, total=2) ... ERROR
+  test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=1.0, total=2) ... ERROR
+test_percentage_is_rounded_to_one_decimal (tests.test_domain.CompletionRuleTests.test_percentage_is_rounded_to_one_decimal) ... ERROR
+test_zero_assigned_tasks_returns_zero (tests.test_domain.CompletionRuleTests.test_zero_assigned_tasks_returns_zero) ... ERROR
+test_at_exact_deadline_is_submitted_on_time (tests.test_domain.DeadlineRuleTests.test_at_exact_deadline_is_submitted_on_time) ... ERROR
+test_clock_returns_aware_utc (tests.test_domain.DeadlineRuleTests.test_clock_returns_aware_utc) ... ERROR
+test_one_second_after_deadline_is_late (tests.test_domain.DeadlineRuleTests.test_one_second_after_deadline_is_late) ... ERROR
+test_parser_normalizes_to_utc (tests.test_domain.DeadlineRuleTests.test_parser_normalizes_to_utc) ... ERROR
+test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) ... 
+  test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value='2026-11-27T23:00:00') ... ERROR
+  test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value='2026-11-27') ... ERROR
+  test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value='not-a-date') ... ERROR
+  test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value=None) ... ERROR
+  test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value=10) ... ERROR
+test_timezone_equivalent_submission_is_on_time (tests.test_domain.DeadlineRuleTests.test_timezone_equivalent_submission_is_on_time) ... ERROR
+test_unsubmitted_after_deadline_is_overdue (tests.test_domain.DeadlineRuleTests.test_unsubmitted_after_deadline_is_overdue) ... ERROR
+test_unsubmitted_at_exact_deadline_is_pending (tests.test_domain.DeadlineRuleTests.test_unsubmitted_at_exact_deadline_is_pending) ... ERROR
+test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) ... 
+  test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) (key='student_id') ... ERROR
+  test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) (key='name') ... ERROR
+  test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) (key='course') ... ERROR
+  test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) (key='section') ... ERROR
+test_identifier_punctuation_rejected (tests.test_domain.StudentRuleTests.test_identifier_punctuation_rejected) ... ERROR
+test_invalid_email_rejected (tests.test_domain.StudentRuleTests.test_invalid_email_rejected) ... ERROR
+test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) ... 
+  test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) (value=True) ... ERROR
+  test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) (value=None) ... ERROR
+  test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) (value=123) ... ERROR
+  test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) (value='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa') ... ERROR
+test_normalizes_identifier_and_whitespace (tests.test_domain.StudentRuleTests.test_normalizes_identifier_and_whitespace) ... ERROR
+test_optional_email_can_be_empty (tests.test_domain.StudentRuleTests.test_optional_email_can_be_empty) ... ERROR
+test_payload_must_be_object (tests.test_domain.StudentRuleTests.test_payload_must_be_object) ... 
+  test_payload_must_be_object (tests.test_domain.StudentRuleTests.test_payload_must_be_object) (value=[]) ... ERROR
+  test_payload_must_be_object (tests.test_domain.StudentRuleTests.test_payload_must_be_object) (value=None) ... ERROR
+  test_payload_must_be_object (tests.test_domain.StudentRuleTests.test_payload_must_be_object) (value='text') ... ERROR
+test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) ... 
+  test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=[1, 1]) ... ERROR
+  test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=[0]) ... ERROR
+  test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=[-1]) ... ERROR
+  test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=['1']) ... ERROR
+  test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=[True]) ... ERROR
+  test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=None) ... ERROR
+  test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids='1') ... ERROR
+test_rejects_invalid_priority_and_title (tests.test_domain.TaskRuleTests.test_rejects_invalid_priority_and_title) ... 
+  test_rejects_invalid_priority_and_title (tests.test_domain.TaskRuleTests.test_rejects_invalid_priority_and_title) (change={'priority': 'critical'}) ... ERROR
+  test_rejects_invalid_priority_and_title (tests.test_domain.TaskRuleTests.test_rejects_invalid_priority_and_title) (change={'title': ' '}) ... ERROR
+  test_rejects_invalid_priority_and_title (tests.test_domain.TaskRuleTests.test_rejects_invalid_priority_and_title) (change={'title': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}) ... ERROR
+test_rejects_oversized_description (tests.test_domain.TaskRuleTests.test_rejects_oversized_description) ... ERROR
+test_requires_subject_and_deadline (tests.test_domain.TaskRuleTests.test_requires_subject_and_deadline) ... 
+  test_requires_subject_and_deadline (tests.test_domain.TaskRuleTests.test_requires_subject_and_deadline) (field='subject') ... ERROR
+  test_requires_subject_and_deadline (tests.test_domain.TaskRuleTests.test_requires_subject_and_deadline) (field='due_at') ... ERROR
+test_task_has_normalized_values_and_defaults (tests.test_domain.TaskRuleTests.test_task_has_normalized_values_and_defaults) ... ERROR
+
+======================================================================
+ERROR: test_complete_and_empty_totals (tests.test_domain.CompletionRuleTests.test_complete_and_empty_totals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 118, in test_complete_and_empty_totals
+    self.assertEqual(completion_percentage(8,8), 100.0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 31, in completion_percentage
+    raise NotImplementedError("RED: progress calculation has not been implemented")
+NotImplementedError: RED: progress calculation has not been implemented
+
+======================================================================
+ERROR: test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=2, total=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 124, in test_impossible_counts_rejected
+    completion_percentage(done,total)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 31, in completion_percentage
+    raise NotImplementedError("RED: progress calculation has not been implemented")
+NotImplementedError: RED: progress calculation has not been implemented
+
+======================================================================
+ERROR: test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=-1, total=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 124, in test_impossible_counts_rejected
+    completion_percentage(done,total)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 31, in completion_percentage
+    raise NotImplementedError("RED: progress calculation has not been implemented")
+NotImplementedError: RED: progress calculation has not been implemented
+
+======================================================================
+ERROR: test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=0, total=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 124, in test_impossible_counts_rejected
+    completion_percentage(done,total)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 31, in completion_percentage
+    raise NotImplementedError("RED: progress calculation has not been implemented")
+NotImplementedError: RED: progress calculation has not been implemented
+
+======================================================================
+ERROR: test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=True, total=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 124, in test_impossible_counts_rejected
+    completion_percentage(done,total)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 31, in completion_percentage
+    raise NotImplementedError("RED: progress calculation has not been implemented")
+NotImplementedError: RED: progress calculation has not been implemented
+
+======================================================================
+ERROR: test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) (done=1.0, total=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 124, in test_impossible_counts_rejected
+    completion_percentage(done,total)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 31, in completion_percentage
+    raise NotImplementedError("RED: progress calculation has not been implemented")
+NotImplementedError: RED: progress calculation has not been implemented
+
+======================================================================
+ERROR: test_percentage_is_rounded_to_one_decimal (tests.test_domain.CompletionRuleTests.test_percentage_is_rounded_to_one_decimal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 115, in test_percentage_is_rounded_to_one_decimal
+    self.assertEqual(completion_percentage(1,3), 33.3)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 31, in completion_percentage
+    raise NotImplementedError("RED: progress calculation has not been implemented")
+NotImplementedError: RED: progress calculation has not been implemented
+
+======================================================================
+ERROR: test_zero_assigned_tasks_returns_zero (tests.test_domain.CompletionRuleTests.test_zero_assigned_tasks_returns_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 112, in test_zero_assigned_tasks_returns_zero
+    self.assertEqual(completion_percentage(0,0), 0.0)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 31, in completion_percentage
+    raise NotImplementedError("RED: progress calculation has not been implemented")
+NotImplementedError: RED: progress calculation has not been implemented
+
+======================================================================
+ERROR: test_at_exact_deadline_is_submitted_on_time (tests.test_domain.DeadlineRuleTests.test_at_exact_deadline_is_submitted_on_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 84, in test_at_exact_deadline_is_submitted_on_time
+    self.assertEqual(submission_status(self.due, self.due), 'submitted')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 27, in submission_status
+    raise NotImplementedError("RED: deadline status has not been implemented")
+NotImplementedError: RED: deadline status has not been implemented
+
+======================================================================
+ERROR: test_clock_returns_aware_utc (tests.test_domain.DeadlineRuleTests.test_clock_returns_aware_utc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 107, in test_clock_returns_aware_utc
+    self.assertEqual(utc_now().utcoffset().total_seconds(), 0)
+                     ^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 23, in utc_now
+    raise NotImplementedError("RED: clock has not been implemented")
+NotImplementedError: RED: clock has not been implemented
+
+======================================================================
+ERROR: test_one_second_after_deadline_is_late (tests.test_domain.DeadlineRuleTests.test_one_second_after_deadline_is_late)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 87, in test_one_second_after_deadline_is_late
+    self.assertEqual(submission_status(self.due, '2026-11-27T23:00:01+08:00'), 'late')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 27, in submission_status
+    raise NotImplementedError("RED: deadline status has not been implemented")
+NotImplementedError: RED: deadline status has not been implemented
+
+======================================================================
+ERROR: test_parser_normalizes_to_utc (tests.test_domain.DeadlineRuleTests.test_parser_normalizes_to_utc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 99, in test_parser_normalizes_to_utc
+    self.assertEqual(parse_datetime(self.due), datetime(2026,11,27,15,tzinfo=timezone.utc))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 19, in parse_datetime
+    raise NotImplementedError("RED: aware datetime parsing has not been implemented")
+NotImplementedError: RED: aware datetime parsing has not been implemented
+
+======================================================================
+ERROR: test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value='2026-11-27T23:00:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 104, in test_parser_rejects_naive_dates_and_invalid_values
+    parse_datetime(value)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 19, in parse_datetime
+    raise NotImplementedError("RED: aware datetime parsing has not been implemented")
+NotImplementedError: RED: aware datetime parsing has not been implemented
+
+======================================================================
+ERROR: test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value='2026-11-27')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 104, in test_parser_rejects_naive_dates_and_invalid_values
+    parse_datetime(value)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 19, in parse_datetime
+    raise NotImplementedError("RED: aware datetime parsing has not been implemented")
+NotImplementedError: RED: aware datetime parsing has not been implemented
+
+======================================================================
+ERROR: test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value='not-a-date')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 104, in test_parser_rejects_naive_dates_and_invalid_values
+    parse_datetime(value)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 19, in parse_datetime
+    raise NotImplementedError("RED: aware datetime parsing has not been implemented")
+NotImplementedError: RED: aware datetime parsing has not been implemented
+
+======================================================================
+ERROR: test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 104, in test_parser_rejects_naive_dates_and_invalid_values
+    parse_datetime(value)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 19, in parse_datetime
+    raise NotImplementedError("RED: aware datetime parsing has not been implemented")
+NotImplementedError: RED: aware datetime parsing has not been implemented
+
+======================================================================
+ERROR: test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) (value=10)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 104, in test_parser_rejects_naive_dates_and_invalid_values
+    parse_datetime(value)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 19, in parse_datetime
+    raise NotImplementedError("RED: aware datetime parsing has not been implemented")
+NotImplementedError: RED: aware datetime parsing has not been implemented
+
+======================================================================
+ERROR: test_timezone_equivalent_submission_is_on_time (tests.test_domain.DeadlineRuleTests.test_timezone_equivalent_submission_is_on_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 96, in test_timezone_equivalent_submission_is_on_time
+    self.assertEqual(submission_status(self.due, '2026-11-27T15:00:00Z'), 'submitted')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 27, in submission_status
+    raise NotImplementedError("RED: deadline status has not been implemented")
+NotImplementedError: RED: deadline status has not been implemented
+
+======================================================================
+ERROR: test_unsubmitted_after_deadline_is_overdue (tests.test_domain.DeadlineRuleTests.test_unsubmitted_after_deadline_is_overdue)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 93, in test_unsubmitted_after_deadline_is_overdue
+    self.assertEqual(submission_status(self.due, None, '2026-11-27T23:00:01+08:00'), 'overdue')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 27, in submission_status
+    raise NotImplementedError("RED: deadline status has not been implemented")
+NotImplementedError: RED: deadline status has not been implemented
+
+======================================================================
+ERROR: test_unsubmitted_at_exact_deadline_is_pending (tests.test_domain.DeadlineRuleTests.test_unsubmitted_at_exact_deadline_is_pending)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 90, in test_unsubmitted_at_exact_deadline_is_pending
+    self.assertEqual(submission_status(self.due, None, self.due), 'pending')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 27, in submission_status
+    raise NotImplementedError("RED: deadline status has not been implemented")
+NotImplementedError: RED: deadline status has not been implemented
+
+======================================================================
+ERROR: test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) (key='student_id')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 25, in test_empty_required_fields_are_rejected
+    validate_student({**self.student, key: '  '})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) (key='name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 25, in test_empty_required_fields_are_rejected
+    validate_student({**self.student, key: '  '})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) (key='course')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 25, in test_empty_required_fields_are_rejected
+    validate_student({**self.student, key: '  '})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) (key='section')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 25, in test_empty_required_fields_are_rejected
+    validate_student({**self.student, key: '  '})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_identifier_punctuation_rejected (tests.test_domain.StudentRuleTests.test_identifier_punctuation_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 36, in test_identifier_punctuation_rejected
+    validate_student({**self.student, 'student_id': "a';DROP TABLE"})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_invalid_email_rejected (tests.test_domain.StudentRuleTests.test_invalid_email_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 29, in test_invalid_email_rejected
+    validate_student({**self.student, 'email': 'invalid-address'})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) (value=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 41, in test_non_string_or_oversized_name_rejected
+    validate_student({**self.student, 'name': value})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 41, in test_non_string_or_oversized_name_rejected
+    validate_student({**self.student, 'name': value})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) (value=123)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 41, in test_non_string_or_oversized_name_rejected
+    validate_student({**self.student, 'name': value})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) (value='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 41, in test_non_string_or_oversized_name_rejected
+    validate_student({**self.student, 'name': value})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_normalizes_identifier_and_whitespace (tests.test_domain.StudentRuleTests.test_normalizes_identifier_and_whitespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 17, in test_normalizes_identifier_and_whitespace
+    result = validate_student(self.student)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_optional_email_can_be_empty (tests.test_domain.StudentRuleTests.test_optional_email_can_be_empty)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 32, in test_optional_email_can_be_empty
+    self.assertEqual(validate_student({**self.student, 'email': ''})['email'], '')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_payload_must_be_object (tests.test_domain.StudentRuleTests.test_payload_must_be_object) (value=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 46, in test_payload_must_be_object
+    validate_student(value)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_payload_must_be_object (tests.test_domain.StudentRuleTests.test_payload_must_be_object) (value=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 46, in test_payload_must_be_object
+    validate_student(value)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_payload_must_be_object (tests.test_domain.StudentRuleTests.test_payload_must_be_object) (value='text')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 46, in test_payload_must_be_object
+    validate_student(value)
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 11, in validate_student
+    raise NotImplementedError("RED: student validation has not been implemented")
+NotImplementedError: RED: student validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=[1, 1])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 63, in test_rejects_duplicate_or_nonpositive_student_ids
+    validate_task({**self.task, 'student_ids': ids})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=[0])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 63, in test_rejects_duplicate_or_nonpositive_student_ids
+    validate_task({**self.task, 'student_ids': ids})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=[-1])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 63, in test_rejects_duplicate_or_nonpositive_student_ids
+    validate_task({**self.task, 'student_ids': ids})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=['1'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 63, in test_rejects_duplicate_or_nonpositive_student_ids
+    validate_task({**self.task, 'student_ids': ids})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=[True])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 63, in test_rejects_duplicate_or_nonpositive_student_ids
+    validate_task({**self.task, 'student_ids': ids})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 63, in test_rejects_duplicate_or_nonpositive_student_ids
+    validate_task({**self.task, 'student_ids': ids})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) (ids='1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 63, in test_rejects_duplicate_or_nonpositive_student_ids
+    validate_task({**self.task, 'student_ids': ids})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_invalid_priority_and_title (tests.test_domain.TaskRuleTests.test_rejects_invalid_priority_and_title) (change={'priority': 'critical'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 68, in test_rejects_invalid_priority_and_title
+    validate_task({**self.task, **change})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_invalid_priority_and_title (tests.test_domain.TaskRuleTests.test_rejects_invalid_priority_and_title) (change={'title': ' '})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 68, in test_rejects_invalid_priority_and_title
+    validate_task({**self.task, **change})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_invalid_priority_and_title (tests.test_domain.TaskRuleTests.test_rejects_invalid_priority_and_title) (change={'title': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 68, in test_rejects_invalid_priority_and_title
+    validate_task({**self.task, **change})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_rejects_oversized_description (tests.test_domain.TaskRuleTests.test_rejects_oversized_description)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 77, in test_rejects_oversized_description
+    validate_task({**self.task, 'description': 'x'*2001})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_requires_subject_and_deadline (tests.test_domain.TaskRuleTests.test_requires_subject_and_deadline) (field='subject')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 73, in test_requires_subject_and_deadline
+    validate_task({**self.task, field: ''})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_requires_subject_and_deadline (tests.test_domain.TaskRuleTests.test_requires_subject_and_deadline) (field='due_at')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 73, in test_requires_subject_and_deadline
+    validate_task({**self.task, field: ''})
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+======================================================================
+ERROR: test_task_has_normalized_values_and_defaults (tests.test_domain.TaskRuleTests.test_task_has_normalized_values_and_defaults)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tests\test_domain.py", line 54, in test_task_has_normalized_values_and_defaults
+    result = validate_task(self.task)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Renz\Documents\Codex\2026-11-26\x20\outputs\TAMaral\tamaral\domain.py", line 15, in validate_task
+    raise NotImplementedError("RED: task validation has not been implemented")
+NotImplementedError: RED: task validation has not been implemented
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.033s
+
+FAILED (errors=49)
