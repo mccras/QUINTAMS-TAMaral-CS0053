@@ -10,18 +10,23 @@ class DomainError(ValueError):
         self.message, self.code, self.status = message, code, status
 
 
+def _required_text(payload, field, minimum, maximum):
+    """Keep shared text constraints consistent across the domain entities."""
+    value = payload.get(field)
+    if not isinstance(value, str):
+        raise DomainError(f"{field} must be text.")
+    value = value.strip()
+    if not minimum <= len(value) <= maximum or any(ord(x)<32 for x in value):
+        raise DomainError(f"{field} must contain {minimum} to {maximum} characters without control characters.")
+    return value
+
+
 def validate_student(payload):
     if not isinstance(payload, dict):
         raise DomainError("The request body must be a JSON object.")
     result = {}
     for field, minimum, maximum in [('student_id',3,32), ('name',2,100), ('course',1,80), ('section',1,40)]:
-        value = payload.get(field)
-        if not isinstance(value, str):
-            raise DomainError(f"{field} must be text.")
-        value = value.strip()
-        if not minimum <= len(value) <= maximum or any(ord(x)<32 for x in value):
-            raise DomainError(f"{field} must contain {minimum} to {maximum} characters without control characters.")
-        result[field] = value
+        result[field] = _required_text(payload, field, minimum, maximum)
     result['student_id'] = result['student_id'].upper()
     if not re.fullmatch(r'[A-Z0-9][A-Z0-9_-]{2,31}', result['student_id']):
         raise DomainError("Student ID must use 3-32 letters, digits, hyphens, or underscores.")
@@ -40,13 +45,7 @@ def validate_task(payload):
         raise DomainError("The request body must be a JSON object.")
     result = {}
     for field, minimum, maximum in [('title',3,120), ('subject',1,80)]:
-        value = payload.get(field)
-        if not isinstance(value, str):
-            raise DomainError(f"{field} must be text.")
-        value = value.strip()
-        if not minimum <= len(value) <= maximum or any(ord(x)<32 for x in value):
-            raise DomainError(f"{field} must contain {minimum} to {maximum} characters without control characters.")
-        result[field] = value
+        result[field] = _required_text(payload, field, minimum, maximum)
     description = payload.get('description', '')
     if not isinstance(description, str) or len(description)>2000:
         raise DomainError("description must be text of no more than 2000 characters.")

@@ -1,0 +1,29 @@
+test_complete_and_empty_totals (tests.test_domain.CompletionRuleTests.test_complete_and_empty_totals) ... ok
+test_impossible_counts_rejected (tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected) ... ok
+test_percentage_is_rounded_to_one_decimal (tests.test_domain.CompletionRuleTests.test_percentage_is_rounded_to_one_decimal) ... ok
+test_zero_assigned_tasks_returns_zero (tests.test_domain.CompletionRuleTests.test_zero_assigned_tasks_returns_zero) ... ok
+test_at_exact_deadline_is_submitted_on_time (tests.test_domain.DeadlineRuleTests.test_at_exact_deadline_is_submitted_on_time) ... ok
+test_clock_returns_aware_utc (tests.test_domain.DeadlineRuleTests.test_clock_returns_aware_utc) ... ok
+test_one_second_after_deadline_is_late (tests.test_domain.DeadlineRuleTests.test_one_second_after_deadline_is_late) ... ok
+test_parser_normalizes_to_utc (tests.test_domain.DeadlineRuleTests.test_parser_normalizes_to_utc) ... ok
+test_parser_rejects_naive_dates_and_invalid_values (tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values) ... ok
+test_timezone_equivalent_submission_is_on_time (tests.test_domain.DeadlineRuleTests.test_timezone_equivalent_submission_is_on_time) ... ok
+test_unsubmitted_after_deadline_is_overdue (tests.test_domain.DeadlineRuleTests.test_unsubmitted_after_deadline_is_overdue) ... ok
+test_unsubmitted_at_exact_deadline_is_pending (tests.test_domain.DeadlineRuleTests.test_unsubmitted_at_exact_deadline_is_pending) ... ok
+test_empty_required_fields_are_rejected (tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected) ... ok
+test_identifier_punctuation_rejected (tests.test_domain.StudentRuleTests.test_identifier_punctuation_rejected) ... ok
+test_invalid_email_rejected (tests.test_domain.StudentRuleTests.test_invalid_email_rejected) ... ok
+test_non_string_or_oversized_name_rejected (tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected) ... ok
+test_normalizes_identifier_and_whitespace (tests.test_domain.StudentRuleTests.test_normalizes_identifier_and_whitespace) ... ok
+test_optional_email_can_be_empty (tests.test_domain.StudentRuleTests.test_optional_email_can_be_empty) ... ok
+test_payload_must_be_object (tests.test_domain.StudentRuleTests.test_payload_must_be_object) ... ok
+test_rejects_duplicate_or_nonpositive_student_ids (tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids) ... ok
+test_rejects_invalid_priority_and_title (tests.test_domain.TaskRuleTests.test_rejects_invalid_priority_and_title) ... ok
+test_rejects_oversized_description (tests.test_domain.TaskRuleTests.test_rejects_oversized_description) ... ok
+test_requires_subject_and_deadline (tests.test_domain.TaskRuleTests.test_requires_subject_and_deadline) ... ok
+test_task_has_normalized_values_and_defaults (tests.test_domain.TaskRuleTests.test_task_has_normalized_values_and_defaults) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.013s
+
+OK
