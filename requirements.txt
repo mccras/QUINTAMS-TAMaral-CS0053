@@ -1,0 +1,2 @@
+# No third-party runtime dependencies.
+# Requires Python 3.11+ with the standard library (sqlite3, http.server, unittest).
