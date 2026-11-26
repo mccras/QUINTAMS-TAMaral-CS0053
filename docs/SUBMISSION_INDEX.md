@@ -18,6 +18,10 @@ This index maps the nine required deliverables to the application, documentation
 
 The [team record](TEAM.md) lists the confirmed positions. Assigned positions and proposed speaking areas are separate from each person's actual development contributions, which belong in the [deliverable checklist](DELIVERABLE_CHECKLIST.md).
 
+## Editable Word documents
+
+The [complete Word documentation](QUINTAMS_Complete_Documentation.docx) combines the user manual, technical documentation, team record, demonstration guide, and test report. Separate Word files are also included: [manual](TAMaral_User_Manual.docx), [technical documentation](TAMaral_Technical_Documentation.docx), [team record](QUINTAMS_Team_Record.docx), [demonstration guide](QUINTAMS_Demonstration_Guide.docx), and [test report](../evidence/TAMaral_Test_Report.docx).
+
 ## Nine required deliverables
 
 | No. | Required deliverable | Included files and recorded status |

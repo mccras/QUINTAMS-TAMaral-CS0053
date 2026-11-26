@@ -4,6 +4,9 @@ Project: TAMaral Student Information and Academic Task Management System
 Public GitHub repository: https://github.com/mccras/QUINTAMS-TAMaral-CS0053
 Commit history: https://github.com/mccras/QUINTAMS-TAMaral-CS0053/commits/main/
 
+EDITABLE WORD VERSION: docs/QUINTAMS_Complete_Documentation.docx
+Separate Word manuals are in docs/; the Word test report is in evidence/.
+
 1. APPLICATION AND SOURCE: app.py, tamaral/, static/, start.bat, start.sh, requirements.txt
 2. GITHUB LINK: GITHUB_REPOSITORY.txt
 3. README: README.md

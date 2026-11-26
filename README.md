@@ -1,5 +1,7 @@
 # TAMaral by QUINTAMS
 
+**Editable Word documentation:** [Complete documentation](docs/QUINTAMS_Complete_Documentation.docx) | [User manual](docs/TAMaral_User_Manual.docx) | [Technical documentation](docs/TAMaral_Technical_Documentation.docx)
+
 **Public GitHub repository:** [mccras/QUINTAMS-TAMaral-CS0053](https://github.com/mccras/QUINTAMS-TAMaral-CS0053)  
 **Required deliverables:** [Submission index](docs/SUBMISSION_INDEX.md)  
 **Presentation:** [PowerPoint](presentation/QUINTAMS_TAMaral_Presentation.pptx) | [PDF](presentation/QUINTAMS_TAMaral_Presentation.pdf)
@@ -117,8 +119,8 @@ TAMaral/
 
 ## Documentation
 
-- [User Manual](docs/USER_MANUAL.md) and [printable PDF](docs/TAMaral_User_Manual.pdf)
-- [Technical Documentation and API Reference](docs/TECHNICAL_DOCUMENTATION.md) and [printable PDF](docs/TAMaral_Technical_Documentation.pdf)
+- [Word User Manual](docs/TAMaral_User_Manual.docx), [PDF](docs/TAMaral_User_Manual.pdf), and [Markdown](docs/USER_MANUAL.md)
+- [Word Technical Documentation](docs/TAMaral_Technical_Documentation.docx), [PDF](docs/TAMaral_Technical_Documentation.pdf), and [Markdown](docs/TECHNICAL_DOCUMENTATION.md)
 - [Demonstration Script](docs/DEMO_SCRIPT.md)
 - [Deliverable Checklist](docs/DELIVERABLE_CHECKLIST.md)
 - [Actual Testing Report](evidence/TEST_REPORT.md), [executed test-case matrix](evidence/TEST_CASES.md), and [API run report](evidence/API_TEST_REPORT.html)
