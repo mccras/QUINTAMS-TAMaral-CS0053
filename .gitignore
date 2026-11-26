@@ -8,3 +8,6 @@ Thumbs.db
 .coverage
 htmlcov/
 work/
+
+presentation/.build/
+presentation/build_deck.mjs

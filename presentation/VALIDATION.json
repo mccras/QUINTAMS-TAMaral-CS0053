@@ -1,0 +1,12 @@
+{
+  "slide_count": 9,
+  "pdf_page_count": 9,
+  "pptx_dimensions_inches": [13.3333, 7.5],
+  "package_integrity": {"status": "pass", "finding_count": 0},
+  "layout_geometry": {"finding_count": 0, "warning_count": 0},
+  "native_editable_table_slide": 3,
+  "visual_review": "All nine Artifact Tool slide renders inspected; one diagram text wrap was repaired and rechecked.",
+  "content_check": "Exact five-member roster, assigned positions and selected TDD commit IDs verified in PPTX text.",
+  "validation_method": "Standalone bundled Python validators were run directly after the Node finalizer could not spawn Python under the Windows sandbox.",
+  "claim_boundary": "These checks do not establish native Microsoft PowerPoint execution or a completed human presentation."
+}

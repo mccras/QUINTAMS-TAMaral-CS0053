@@ -1,5 +1,9 @@
 # TAMaral by QUINTAMS
 
+**Public GitHub repository:** [mccras/QUINTAMS-TAMaral-CS0053](https://github.com/mccras/QUINTAMS-TAMaral-CS0053)  
+**Required deliverables:** [Submission index](docs/SUBMISSION_INDEX.md)  
+**Presentation:** [PowerPoint](presentation/QUINTAMS_TAMaral_Presentation.pptx) | [PDF](presentation/QUINTAMS_TAMaral_Presentation.pdf)
+
 **Student Information and Academic Task Management System**
 
 **QUINTAMS** is our five-member CS0053 project group. We present TAMaral as our academic workspace.
@@ -121,17 +125,15 @@ TAMaral/
 
 ## GitHub and team submission
 
-Keep the genuine local Git history supplied with this project. QUINTAMS must publish through the group's own GitHub account; no remote repository or contributor identity is invented here. After creating an empty repository in your account, add its actual URL as `origin` and push the existing branch. If an `origin` already exists, inspect it before changing anything.
+Our public repository is [mccras/QUINTAMS-TAMaral-CS0053](https://github.com/mccras/QUINTAMS-TAMaral-CS0053). The [commit history](https://github.com/mccras/QUINTAMS-TAMaral-CS0053/commits/main/) retains the genuine development and selected TDD sequence. The five members and assigned positions are documented in [TEAM.md](docs/TEAM.md).
 
 ```bash
-git status
-git log --oneline
-git remote -v
-git remote add origin <YOUR_REPOSITORY_URL>
-git push -u origin HEAD
+git clone https://github.com/mccras/QUINTAMS-TAMaral-CS0053.git
+cd QUINTAMS-TAMaral-CS0053
+python app.py
 ```
 
-Record the real repository URL and each listed member's actual contributions in the submission checklist. Each member should make and understand their contributions. Keep each contribution linked to its actual development history.
+Record each member's completed contributions in the submission checklist and keep future changes linked to their actual development history.
 
 ## Scope and limitations
 

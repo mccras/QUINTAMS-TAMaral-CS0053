@@ -1,0 +1,23 @@
+QUINTAMS CS0053 FINAL SUBMISSION
+
+Project: TAMaral Student Information and Academic Task Management System
+Public GitHub repository: https://github.com/mccras/QUINTAMS-TAMaral-CS0053
+Commit history: https://github.com/mccras/QUINTAMS-TAMaral-CS0053/commits/main/
+
+1. APPLICATION AND SOURCE: app.py, tamaral/, static/, start.bat, start.sh, requirements.txt
+2. GITHUB LINK: GITHUB_REPOSITORY.txt
+3. README: README.md
+4. USER MANUAL: docs/TAMaral_User_Manual.pdf and docs/USER_MANUAL.md
+5. TECHNICAL DOCUMENTATION: docs/TAMaral_Technical_Documentation.pdf and its Markdown source
+6. UNIT AND INTEGRATION RESULTS: evidence/TEST_REPORT.md, its PDF, automated-tests.*, junit.xml, TEST_CASES.md
+7. POSTMAN API EVIDENCE: postman/TAMaral.postman_collection.json and evidence/newman.* / API_TEST_REPORT.html
+8. TDD EVIDENCE: evidence/tdd/ plus the genuine Git commit history
+9. DEMONSTRATION AND PRESENTATION: presentation/QUINTAMS_TAMaral_Presentation.pptx and .pdf; docs/QUINTAMS_Demonstration_Guide.pdf
+
+Run on Windows: double-click start.bat. Or run python app.py (Python 3.11+).
+Open http://127.0.0.1:8765. Fictional demo records appear on first run; changes persist in SQLite.
+
+Verified evidence: 61 Python tests and 4 frontend tests passed; 20 API requests and 41 assertions passed. API evidence is an executed Postman collection through Newman.
+Complete numbered navigation: docs/SUBMISSION_INDEX.md
+Team names and assigned positions: docs/QUINTAMS_Team_Record.pdf
+Deadline: Friday, November 27, 2026 at 11:00 PM.

@@ -56,7 +56,7 @@ Rerun the saved collection against a disposable test database. The API reference
 
 These records establish the outcomes observed in the stated local environment. They do not establish compatibility with every browser or device, production multi-user security, or load performance. The recorded run timestamps remain the authority for when each automated check was performed; subsequent visual branding checks are described separately above.
 
-The live GitHub repository URL remains to be supplied because the available GitHub connector is disabled by an administrator. The package retains genuine local commit history. The confirmed five-member QUINTAMS roster is included in docs/TEAM.md; individual contributions can be recorded in the deliverable checklist.
+Source and development history are available in the public repository at https://github.com/mccras/QUINTAMS-TAMaral-CS0053. The package retains the genuine local commit history. The confirmed five-member QUINTAMS roster is included in docs/TEAM.md; individual contributions can be recorded in the deliverable checklist.
 
 
 
