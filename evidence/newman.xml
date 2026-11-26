@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="TAMaral by QUINTAMS - Actual API Checks" tests="20" time="1.054">
+  <testsuite name="01 Health" id="c9308262-b97e-4199-b24d-3b0c4bfe06cc" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.095">
+    <testcase name="HTTP 200" time="0.095" classname="01Health"/>
+    <testcase name="TAMaral is healthy" time="0.095" classname="01Health"/>
+  </testsuite>
+  <testsuite name="02 Snapshot baseline" id="641b0efe-3ec1-4e10-85f1-b00598071d1c" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.047">
+    <testcase name="HTTP 200" time="0.047" classname="02SnapshotBaseline"/>
+    <testcase name="Summary contains real counts" time="0.047" classname="02SnapshotBaseline"/>
+  </testsuite>
+  <testsuite name="03 Create student" id="be57c9ef-633c-49be-bbe1-a94d8242a336" timestamp="2026-11-26T00:12:40.411Z" tests="3" failures="0" errors="0" time="0.073">
+    <testcase name="HTTP 201" time="0.073" classname="03CreateStudent"/>
+    <testcase name="Student ID is normalized" time="0.073" classname="03CreateStudent"/>
+    <testcase name="New learner starts with no assignments" time="0.073" classname="03CreateStudent"/>
+  </testsuite>
+  <testsuite name="04 Search student" id="224cc53e-f1b1-4af1-a02d-f804960fcb23" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.038">
+    <testcase name="HTTP 200" time="0.038" classname="04SearchStudent"/>
+    <testcase name="Search returns the new student only" time="0.038" classname="04SearchStudent"/>
+  </testsuite>
+  <testsuite name="05 Reject duplicate" id="8b1fcacc-77a1-423b-b1ef-5fc997ce62cc" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 409" time="0.017" classname="05RejectDuplicate"/>
+    <testcase name="Duplicate ID has conflict code" time="0.017" classname="05RejectDuplicate"/>
+  </testsuite>
+  <testsuite name="06 Update student" id="4edd7702-ec99-4eac-9073-ab7779dab5f2" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.046">
+    <testcase name="HTTP 200" time="0.046" classname="06UpdateStudent"/>
+    <testcase name="Updated section persisted" time="0.046" classname="06UpdateStudent"/>
+  </testsuite>
+  <testsuite name="07 Create assigned quest" id="2a85a033-5938-440b-bf4f-f653b89ff0a5" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.042">
+    <testcase name="HTTP 201" time="0.042" classname="07CreateAssignedQuest"/>
+    <testcase name="One student was assigned" time="0.042" classname="07CreateAssignedQuest"/>
+  </testsuite>
+  <testsuite name="08 Check overdue assignment" id="4a590e8e-578d-4a15-847d-9021ba9a725d" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="HTTP 200" time="0.020" classname="08CheckOverdueAssignment"/>
+    <testcase name="Historical unsubmitted assignment is overdue" time="0.020" classname="08CheckOverdueAssignment"/>
+  </testsuite>
+  <testsuite name="09 Submit at exact deadline" id="41c5265a-07a2-4b6f-9fe7-cac25be3dc3e" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.131">
+    <testcase name="HTTP 200" time="0.131" classname="09SubmitAtExactDeadline"/>
+    <testcase name="Exact deadline is on time" time="0.131" classname="09SubmitAtExactDeadline"/>
+  </testsuite>
+  <testsuite name="10 Update submission to late" id="8b7fe40b-4107-402a-85ce-9581ff221f90" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.040">
+    <testcase name="HTTP 200" time="0.040" classname="10UpdateSubmissionToLate"/>
+    <testcase name="One second after deadline is late" time="0.040" classname="10UpdateSubmissionToLate"/>
+  </testsuite>
+  <testsuite name="11 Verify dashboard changes" id="136e92d8-21da-486e-a4be-e2e6a7b50167" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.031">
+    <testcase name="HTTP 200" time="0.031" classname="11VerifyDashboardChanges"/>
+    <testcase name="Summary reflects exactly one new assignment and completion" time="0.031" classname="11VerifyDashboardChanges"/>
+  </testsuite>
+  <testsuite name="12 Verify task progress" id="185a1676-7485-4a83-9490-4f0bcffd8c19" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.094">
+    <testcase name="HTTP 200" time="0.094" classname="12VerifyTaskProgress"/>
+    <testcase name="Updating a submission does not duplicate it" time="0.094" classname="12VerifyTaskProgress"/>
+  </testsuite>
+  <testsuite name="13 Update quest preserving submission" id="9c2ffabc-b01c-487c-8cb9-c2f3b21a8057" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.137">
+    <testcase name="HTTP 200" time="0.137" classname="13UpdateQuestPreservingSubmission"/>
+    <testcase name="Retained assignment keeps completion" time="0.137" classname="13UpdateQuestPreservingSubmission"/>
+  </testsuite>
+  <testsuite name="14 Reset submission" id="5e053555-59ac-445a-bdec-bb77d1246d8e" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.074">
+    <testcase name="HTTP 200" time="0.074" classname="14ResetSubmission"/>
+    <testcase name="Reset preserves assignment and removes timestamp" time="0.074" classname="14ResetSubmission"/>
+  </testsuite>
+  <testsuite name="15 Delete student" id="f5688bf7-ef5f-4f34-a20b-299c4455bc68" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.077">
+    <testcase name="HTTP 200" time="0.077" classname="15DeleteStudent"/>
+    <testcase name="Deletion acknowledged" time="0.077" classname="15DeleteStudent"/>
+  </testsuite>
+  <testsuite name="16 Verify cascade" id="1d7f7301-07c0-44ab-9c1e-e1fdd9f3c88c" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.022">
+    <testcase name="HTTP 200" time="0.022" classname="16VerifyCascade"/>
+    <testcase name="Deleted student has no orphan assignments" time="0.022" classname="16VerifyCascade"/>
+  </testsuite>
+  <testsuite name="17 Delete quest" id="16e086ec-f69d-4b19-99c7-86832023e00a" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="HTTP 200" time="0.015" classname="17DeleteQuest"/>
+    <testcase name="Quest deletion acknowledged" time="0.015" classname="17DeleteQuest"/>
+  </testsuite>
+  <testsuite name="18 Missing student returns 404" id="fd3f6300-8507-4aaa-b07c-af4c56ade64e" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 404" time="0.017" classname="18MissingStudentReturns404"/>
+    <testcase name="Error response has a readable message" time="0.017" classname="18MissingStudentReturns404"/>
+  </testsuite>
+  <testsuite name="19 Reject blank student name" id="20626bcc-45e3-4dd7-afa4-6067291d6b67" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.016">
+    <testcase name="HTTP 400" time="0.016" classname="19RejectBlankStudentName"/>
+    <testcase name="Invalid data rejected" time="0.016" classname="19RejectBlankStudentName"/>
+  </testsuite>
+  <testsuite name="20 Confirm baseline restored" id="2a96597b-0c22-4290-9cfa-4a1ca207f34e" timestamp="2026-11-26T00:12:40.411Z" tests="2" failures="0" errors="0" time="0.022">
+    <testcase name="HTTP 200" time="0.022" classname="20ConfirmBaselineRestored"/>
+    <testcase name="Temporary test records were cleaned up" time="0.022" classname="20ConfirmBaselineRestored"/>
+  </testsuite>
+</testsuites>

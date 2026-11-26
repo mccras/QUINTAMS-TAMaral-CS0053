@@ -1,0 +1,319 @@
+{
+  "timestamp_utc": "2026-11-26T00:31:25.679289+00:00",
+  "python": "3.12.14",
+  "platform": "Windows",
+  "command": "python scripts/run_tests.py",
+  "tests": 61,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "seconds": 7.5363,
+  "cases": [
+    {
+      "id": "tests.test_domain.CompletionRuleTests.test_complete_and_empty_totals",
+      "status": "passed",
+      "seconds": 0.000184
+    },
+    {
+      "id": "tests.test_domain.CompletionRuleTests.test_impossible_counts_rejected",
+      "status": "passed",
+      "seconds": 0.000373
+    },
+    {
+      "id": "tests.test_domain.CompletionRuleTests.test_percentage_is_rounded_to_one_decimal",
+      "status": "passed",
+      "seconds": 7.7e-05
+    },
+    {
+      "id": "tests.test_domain.CompletionRuleTests.test_zero_assigned_tasks_returns_zero",
+      "status": "passed",
+      "seconds": 4.5e-05
+    },
+    {
+      "id": "tests.test_domain.DeadlineRuleTests.test_at_exact_deadline_is_submitted_on_time",
+      "status": "passed",
+      "seconds": 9.7e-05
+    },
+    {
+      "id": "tests.test_domain.DeadlineRuleTests.test_clock_returns_aware_utc",
+      "status": "passed",
+      "seconds": 5.7e-05
+    },
+    {
+      "id": "tests.test_domain.DeadlineRuleTests.test_one_second_after_deadline_is_late",
+      "status": "passed",
+      "seconds": 6.6e-05
+    },
+    {
+      "id": "tests.test_domain.DeadlineRuleTests.test_parser_normalizes_to_utc",
+      "status": "passed",
+      "seconds": 5.4e-05
+    },
+    {
+      "id": "tests.test_domain.DeadlineRuleTests.test_parser_rejects_naive_dates_and_invalid_values",
+      "status": "passed",
+      "seconds": 0.000233
+    },
+    {
+      "id": "tests.test_domain.DeadlineRuleTests.test_timezone_equivalent_submission_is_on_time",
+      "status": "passed",
+      "seconds": 6.2e-05
+    },
+    {
+      "id": "tests.test_domain.DeadlineRuleTests.test_unsubmitted_after_deadline_is_overdue",
+      "status": "passed",
+      "seconds": 6e-05
+    },
+    {
+      "id": "tests.test_domain.DeadlineRuleTests.test_unsubmitted_at_exact_deadline_is_pending",
+      "status": "passed",
+      "seconds": 5.7e-05
+    },
+    {
+      "id": "tests.test_domain.StudentRuleTests.test_empty_required_fields_are_rejected",
+      "status": "passed",
+      "seconds": 0.000293
+    },
+    {
+      "id": "tests.test_domain.StudentRuleTests.test_identifier_punctuation_rejected",
+      "status": "passed",
+      "seconds": 0.000344
+    },
+    {
+      "id": "tests.test_domain.StudentRuleTests.test_invalid_email_rejected",
+      "status": "passed",
+      "seconds": 0.00037
+    },
+    {
+      "id": "tests.test_domain.StudentRuleTests.test_non_string_or_oversized_name_rejected",
+      "status": "passed",
+      "seconds": 0.000286
+    },
+    {
+      "id": "tests.test_domain.StudentRuleTests.test_normalizes_identifier_and_whitespace",
+      "status": "passed",
+      "seconds": 0.000119
+    },
+    {
+      "id": "tests.test_domain.StudentRuleTests.test_optional_email_can_be_empty",
+      "status": "passed",
+      "seconds": 9.1e-05
+    },
+    {
+      "id": "tests.test_domain.StudentRuleTests.test_payload_must_be_object",
+      "status": "passed",
+      "seconds": 0.000204
+    },
+    {
+      "id": "tests.test_domain.TaskRuleTests.test_rejects_duplicate_or_nonpositive_student_ids",
+      "status": "passed",
+      "seconds": 0.001152
+    },
+    {
+      "id": "tests.test_domain.TaskRuleTests.test_rejects_invalid_priority_and_title",
+      "status": "passed",
+      "seconds": 0.00024
+    },
+    {
+      "id": "tests.test_domain.TaskRuleTests.test_rejects_oversized_description",
+      "status": "passed",
+      "seconds": 9.3e-05
+    },
+    {
+      "id": "tests.test_domain.TaskRuleTests.test_requires_subject_and_deadline",
+      "status": "passed",
+      "seconds": 0.000244
+    },
+    {
+      "id": "tests.test_domain.TaskRuleTests.test_task_has_normalized_values_and_defaults",
+      "status": "passed",
+      "seconds": 0.000129
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_complete_student_task_submission_crud_lifecycle",
+      "status": "passed",
+      "seconds": 0.631086
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_cross_origin_create_and_delete_are_forbidden",
+      "status": "passed",
+      "seconds": 0.148648
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_duplicate_id_returns_409_with_error_envelope",
+      "status": "passed",
+      "seconds": 0.233848
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_future_submission_is_rejected_and_reset_restores_pending",
+      "status": "passed",
+      "seconds": 0.200017
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_health_success_envelope_and_security_headers",
+      "status": "passed",
+      "seconds": 0.121652
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_invalid_json_and_non_finite_numbers_return_400",
+      "status": "passed",
+      "seconds": 0.156708
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_missing_required_fields_and_boolean_ids_return_400",
+      "status": "passed",
+      "seconds": 0.156359
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_missing_resources_and_unsupported_methods_have_correct_status",
+      "status": "passed",
+      "seconds": 0.313233
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_non_object_payloads_return_400",
+      "status": "passed",
+      "seconds": 0.183629
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_oversized_json_is_rejected_before_body_is_read",
+      "status": "passed",
+      "seconds": 0.155957
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_oversized_search_is_bad_request_and_sql_query_is_harmless",
+      "status": "passed",
+      "seconds": 0.228884
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_same_origin_browser_write_is_allowed",
+      "status": "passed",
+      "seconds": 0.171147
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_static_index_is_served_and_head_has_no_body",
+      "status": "passed",
+      "seconds": 0.550512
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_traversal_database_and_source_files_are_never_served",
+      "status": "passed",
+      "seconds": 0.158248
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_unassigned_submission_returns_404_without_creating_record",
+      "status": "passed",
+      "seconds": 0.202652
+    },
+    {
+      "id": "tests.test_http.HTTPBlackBoxTests.test_wrong_content_type_and_missing_body_are_rejected",
+      "status": "passed",
+      "seconds": 0.141
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_case_insensitive_duplicate_student_id_is_conflict_without_extra_record",
+      "status": "passed",
+      "seconds": 0.115085
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_dashboard_counts_late_as_completed_and_overdue_as_pending",
+      "status": "passed",
+      "seconds": 0.227703
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_database_enforces_unique_assignment_pair",
+      "status": "passed",
+      "seconds": 0.121119
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_database_failure_rolls_back_complete_student_deletion",
+      "status": "passed",
+      "seconds": 0.156874
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_duplicate_on_student_update_rolls_back_original_fields",
+      "status": "passed",
+      "seconds": 0.227954
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_empty_dashboard_has_zero_counts_and_zero_progress",
+      "status": "passed",
+      "seconds": 0.167979
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_future_submission_and_missing_timestamp_are_rejected_without_mutation",
+      "status": "passed",
+      "seconds": 0.126246
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_invalid_student_input_does_not_write_to_database",
+      "status": "passed",
+      "seconds": 0.081067
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_invalid_task_assignment_update_preserves_existing_task_and_submission",
+      "status": "passed",
+      "seconds": 0.15188
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_missing_student_read_update_and_delete_return_not_found",
+      "status": "passed",
+      "seconds": 0.093264
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_new_service_instance_reads_persisted_records",
+      "status": "passed",
+      "seconds": 0.175264
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_nonexistent_task_assignee_does_not_create_partial_task",
+      "status": "passed",
+      "seconds": 0.103115
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_student_create_read_update_delete_normalizes_and_persists",
+      "status": "passed",
+      "seconds": 0.358532
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_student_deletion_cascades_and_preserves_other_students",
+      "status": "passed",
+      "seconds": 0.230223
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_student_search_is_case_insensitive_and_sql_injection_is_literal",
+      "status": "passed",
+      "seconds": 0.198381
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_submission_requires_existing_assignment",
+      "status": "passed",
+      "seconds": 0.167659
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_submission_upsert_late_transition_and_reset_use_one_assignment",
+      "status": "passed",
+      "seconds": 0.123724
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_task_create_assigns_students_and_reports_zero_initial_completion",
+      "status": "passed",
+      "seconds": 0.150602
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_task_delete_cascades_assignments_and_submissions_but_keeps_students",
+      "status": "passed",
+      "seconds": 0.309975
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_task_search_treats_sql_and_wildcard_characters_as_text",
+      "status": "passed",
+      "seconds": 0.165732
+    },
+    {
+      "id": "tests.test_service.ServiceIntegrationTests.test_task_update_keeps_retained_submission_and_removes_unassigned_submission",
+      "status": "passed",
+      "seconds": 0.321257
+    }
+  ]
+}

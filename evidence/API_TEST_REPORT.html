@@ -1,0 +1,476 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TAMaral by QUINTAMS API Testing Evidence</title><style>
+:root{color-scheme:dark;--bg:#071c17;--panel:#0f3027;--line:#285046;--gold:#edc767;--text:#ecf5ee;--muted:#a4beb1;--green:#8ce7b7}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#204936 0,transparent 46%),var(--bg);font:15px/1.6 'Segoe UI',Arial,sans-serif;color:var(--text)}main{max-width:1180px;margin:auto;padding:56px 28px 40px}.eyebrow{letter-spacing:.2em;color:var(--gold);font-size:12px;font-weight:700;text-transform:uppercase}h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:15px 0}h2{font-size:21px;margin:35px 0 12px}p{color:var(--muted);max-width:1000px}a{color:var(--gold)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}.stat{padding:22px;background:linear-gradient(145deg,#1b4638,#0d2b23);border:1px solid #3c5c45;border-radius:14px;box-shadow:inset 0 1px #ffffff17,0 12px 32px #0002}.stat b{font-size:35px;color:var(--gold);display:block;line-height:1.2}.stat span{font-size:13px;color:var(--muted)}.meta{padding:15px 0;border-block:1px solid var(--line);font-size:13px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;background:#0b251f;min-width:650px}th{text-align:left;background:#164231;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.06em}th,td{padding:15px 14px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even){background:#102d25}td.number{color:var(--muted);width:45px}td:nth-child(3),td:nth-child(4),td:nth-child(5){white-space:nowrap}.pass{color:var(--green);font-weight:600}.code{display:inline-block;border:1px solid #38684e;border-radius:5px;padding:1px 8px;color:var(--green)}code{font:12px/1.6 Consolas,monospace;color:#ccdbd2;overflow-wrap:anywhere}details{margin-top:10px;font-size:13px}summary{cursor:pointer;color:var(--gold)}ul{padding-left:20px}li{margin:6px 0}h4{margin:14px 0 6px}pre{white-space:pre-wrap;word-break:break-word;background:#061b16;border:1px solid var(--line);padding:12px;border-radius:6px;font:12px/1.5 Consolas,monospace;color:#d7e9dc;max-height:360px;overflow:auto}footer{margin-top:30px;color:var(--muted);font-size:12px}@media(max-width:650px){main{padding:30px 16px}.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:16px}.stat b{font-size:28px}}@media print{:root{color-scheme:light}body{background:white;color:#102d25}main{padding:0}.stat,table,tbody tr:nth-child(even){background:white}.stat b,th,summary,a{color:#075539}p,.meta,footer,.stat span{color:#3d5048}th{background:#eef5ee}.pass,.code{color:#075539}td,th,.stat,.table-wrap{border-color:#becdc2}details:not([open]){display:none}tr{break-inside:avoid}.stats{gap:8px}pre{color:#163a2d;background:#f1f6f2}}
+</style></head><body><main><div class="eyebrow">TAMaral by QUINTAMS / Actual API evidence</div><h1>Every request. Every assertion.</h1><p>Observed results from the supplied Postman collection, executed by Newman 6.2.3 against the running local application. This offline report is generated from the saved JSON execution record.</p><section class="stats" aria-label="Run totals"><div class="stat"><b>20</b><span>HTTP requests executed</span></div><div class="stat"><b>41</b><span>Assertions passed</span></div><div class="stat"><b>0</b><span>Run failures</span></div><div class="stat"><b>52.7 ms</b><span>Mean local response time</span></div></section><p class="meta"><strong>Started UTC:</strong> 2026-11-26T00:12:40.411000+00:00<br><strong>Completed UTC:</strong> 2026-11-26T00:12:44.019000+00:00<br><strong>Observed response range:</strong> 15–137 ms · <strong>Source:</strong> <a href="newman.json">newman.json</a> · <a href="newman.txt">console output</a> · <a href="newman.xml">JUnit XML</a></p><h2>Request execution details</h2><div class="table-wrap"><table><thead><tr><th>No.</th><th>Request and evidence</th><th>HTTP</th><th>Response</th><th>Assertions</th></tr></thead><tbody><tr><td class="number">01</td><td><strong>01 Health</strong><br><code>GET /api/health</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> TAMaral is healthy</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ok&quot;,
+    &quot;app&quot;: &quot;TAMaral&quot;
+  }
+}</pre></details></td><td><span class="code">200</span></td><td>95 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">02</td><td><strong>02 Snapshot baseline</strong><br><code>GET /api/dashboard</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Summary contains real counts</li></ul><h4>Actual response excerpt</h4><pre>{
+  &quot;data&quot;: {
+    &quot;students_total&quot;: 8,
+    &quot;tasks_total&quot;: 6,
+    &quot;assignments_total&quot;: 38,
+    &quot;submitted_total&quot;: 25,
+    &quot;pending_total&quot;: 13,
+    &quot;overdue_total&quot;: 3,
+    &quot;late_total&quot;: 5,
+    &quot;completion_percentage&quot;: 65.8,
+    &quot;due_soon&quot;: [
+      {
+        &quot;id&quot;: 4,
+        &quot;title&quot;: &quot;README Launch Checklist&quot;,
+        &quot;description&quot;: &quot;Rehearse installation and startup from a clean folder using only the README.&quot;,
+        &quot;subject&quot;: &quot;CS0053&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;due_at&quot;: &quot;2026-11-26T04:56:16.301448+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-11-25T23:56:16.681939+00:00&quot;,
+        &quot;assigned_count&quot;: 4,
+        &quot;submitted_count&quot;: 2,
+        &quot;student_ids&quot;: [
+          1,
+          3,
+          5,
+          7
+        ],
+        &quot;completion_percentage&quot;: 50.0
+      },
+      {
+        &quot;id&quot;: 1,
+        &quot;title&quot;: &quot;Postman API Expedition&quot;,
+        &quot;description&quot;: &quot;Verify GET, POST, PUT, and DELETE requests and save the collection results.&quot;,
+        &quot;subject&quot;: &quot;CS0053&quot;,
+        &quot;priority&quot;: &quot;high&quot;,
+        &quot;due_at&quot;: &quot;2026-11-26T23:56:16.301448+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-11-25T23:56:16.303459+00:00&quot;,
+        &quot;assigned_count&quot;: 8,
+        &quot;submitted_count&quot;: 5,
+        &quot;student_ids&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;completion_percentage&quot;: 62.5
+      },
+      {
+        &quot;id&quot;: 3,
+        &quot;title&quot;: &quot;Clean Architecture Blueprint&quot;,
+        &quot;description&quot;: &quot;Explain how the interface, application, domain, and SQLite adapter interact.&quot;,
+        &quot;subject&quot;: &quot;CS0053&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;due_at&quot;: &quot;2026-11-28T23:56:16.301448+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-11-25T23:56:16.581034+00:00&quot;,
+        &quot;assigned_count&quot;: 5,
+        &quot;submitted_count&quot;: 3,
+        &quot;student_ids&quot;: [
+        
+[Response excerpt truncated]</pre></details></td><td><span class="code">200</span></td><td>47 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">03</td><td><strong>03 Create student</strong><br><code>POST /api/students</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 201</li><li><span class="pass">Passed</span> Student ID is normalized</li><li><span class="pass">Passed</span> New learner starts with no assignments</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: 9,
+    &quot;student_id&quot;: &quot;QTM-1795651960462&quot;,
+    &quot;name&quot;: &quot;Quintams API Learner&quot;,
+    &quot;course&quot;: &quot;BS Computer Science&quot;,
+    &quot;section&quot;: &quot;QA01&quot;,
+    &quot;email&quot;: &quot;quintams.api@example.test&quot;,
+    &quot;created_at&quot;: &quot;2026-11-26T00:12:41.033570+00:00&quot;,
+    &quot;assigned_count&quot;: 0,
+    &quot;submitted_count&quot;: 0,
+    &quot;completion_percentage&quot;: 0.0
+  }
+}</pre></details></td><td><span class="code">201</span></td><td>73 ms</td><td><span class="pass">3/3 passed</span></td></tr><tr><td class="number">04</td><td><strong>04 Search student</strong><br><code>GET /api/students</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Search returns the new student only</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: 9,
+      &quot;student_id&quot;: &quot;QTM-1795651960462&quot;,
+      &quot;name&quot;: &quot;Quintams API Learner&quot;,
+      &quot;course&quot;: &quot;BS Computer Science&quot;,
+      &quot;section&quot;: &quot;QA01&quot;,
+      &quot;email&quot;: &quot;quintams.api@example.test&quot;,
+      &quot;created_at&quot;: &quot;2026-11-26T00:12:41.033570+00:00&quot;,
+      &quot;assigned_count&quot;: 0,
+      &quot;submitted_count&quot;: 0,
+      &quot;completion_percentage&quot;: 0.0
+    }
+  ]
+}</pre></details></td><td><span class="code">200</span></td><td>38 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">05</td><td><strong>05 Reject duplicate</strong><br><code>POST /api/students</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 409</li><li><span class="pass">Passed</span> Duplicate ID has conflict code</li></ul><h4>Actual response</h4><pre>{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;conflict&quot;,
+    &quot;message&quot;: &quot;That student ID already exists.&quot;
+  }
+}</pre></details></td><td><span class="code">409</span></td><td>17 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">06</td><td><strong>06 Update student</strong><br><code>PUT /api/students/9</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Updated section persisted</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: 9,
+    &quot;student_id&quot;: &quot;QTM-1795651960462&quot;,
+    &quot;name&quot;: &quot;Quintams API Learner&quot;,
+    &quot;course&quot;: &quot;BS Computer Science&quot;,
+    &quot;section&quot;: &quot;QA02&quot;,
+    &quot;email&quot;: &quot;quintams.api@example.test&quot;,
+    &quot;created_at&quot;: &quot;2026-11-26T00:12:41.033570+00:00&quot;,
+    &quot;assigned_count&quot;: 0,
+    &quot;submitted_count&quot;: 0,
+    &quot;completion_percentage&quot;: 0.0
+  }
+}</pre></details></td><td><span class="code">200</span></td><td>46 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">07</td><td><strong>07 Create assigned quest</strong><br><code>POST /api/tasks</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 201</li><li><span class="pass">Passed</span> One student was assigned</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: 7,
+    &quot;title&quot;: &quot;QUINTAMS API Expedition&quot;,
+    &quot;description&quot;: &quot;Disposable record created by the actual Postman collection.&quot;,
+    &quot;subject&quot;: &quot;CS0053&quot;,
+    &quot;priority&quot;: &quot;high&quot;,
+    &quot;due_at&quot;: &quot;2000-01-01T04:00:00+00:00&quot;,
+    &quot;created_at&quot;: &quot;2026-11-26T00:12:41.677780+00:00&quot;,
+    &quot;student_ids&quot;: [
+      9
+    ],
+    &quot;assigned_count&quot;: 1,
+    &quot;submitted_count&quot;: 0,
+    &quot;completion_percentage&quot;: 0.0
+  }
+}</pre></details></td><td><span class="code">201</span></td><td>42 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">08</td><td><strong>08 Check overdue assignment</strong><br><code>GET /api/submissions</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Historical unsubmitted assignment is overdue</li></ul><h4>Actual response excerpt</h4><pre>{
+  &quot;data&quot;: [
+    {
+      &quot;student_id&quot;: 9,
+      &quot;task_id&quot;: 7,
+      &quot;student_name&quot;: &quot;Quintams API Learner&quot;,
+      &quot;student_code&quot;: &quot;QTM-1795651960462&quot;,
+      &quot;course&quot;: &quot;BS Computer Science&quot;,
+      &quot;section&quot;: &quot;QA02&quot;,
+      &quot;task_title&quot;: &quot;QUINTAMS API Expedition&quot;,
+      &quot;subject&quot;: &quot;CS0053&quot;,
+      &quot;priority&quot;: &quot;high&quot;,
+      &quot;due_at&quot;: &quot;2000-01-01T04:00:00+00:00&quot;,
+      &quot;submitted_at&quot;: null,
+      &quot;note&quot;: &quot;&quot;,
+      &quot;status&quot;: &quot;overdue&quot;
+    },
+    {
+      &quot;student_id&quot;: 3,
+      &quot;task_id&quot;: 5,
+      &quot;student_name&quot;: &quot;Casey Santos&quot;,
+      &quot;student_code&quot;: &quot;2026-0003&quot;,
+      &quot;course&quot;: &quot;BS Information Technology&quot;,
+      &quot;section&quot;: &quot;IT-22&quot;,
+      &quot;task_title&quot;: &quot;Data Structures Field Notes&quot;,
+      &quot;subject&quot;: &quot;CS0045&quot;,
+      &quot;priority&quot;: &quot;low&quot;,
+      &quot;due_at&quot;: &quot;2026-11-23T23:56:16.301448+00:00&quot;,
+      &quot;submitted_at&quot;: null,
+      &quot;note&quot;: &quot;&quot;,
+      &quot;status&quot;: &quot;overdue&quot;
+    },
+    {
+      &quot;student_id&quot;: 8,
+      &quot;task_id&quot;: 5,
+      &quot;student_name&quot;: &quot;Jordan Lim&quot;,
+      &quot;student_code&quot;: &quot;2026-0008&quot;,
+      &quot;course&quot;: &quot;BS Computer Science&quot;,
+      &quot;section&quot;: &quot;CS-23&quot;,
+      &quot;task_title&quot;: &quot;Data Structures Field Notes&quot;,
+      &quot;subject&quot;: &quot;CS0045&quot;,
+      &quot;priority&quot;: &quot;low&quot;,
+      &quot;due_at&quot;: &quot;2026-11-23T23:56:16.301448+00:00&quot;,
+      &quot;submitted_at&quot;: &quot;2026-11-23T21:56:16.301448+00:00&quot;,
+      &quot;note&quot;: &quot;Fictional demonstration entry.&quot;,
+      &quot;status&quot;: &quot;submitted&quot;
+    },
+    {
+      &quot;student_id&quot;: 7,
+      &quot;task_id&quot;: 5,
+      &quot;student_name&quot;: &quot;Riley Flores&quot;,
+      &quot;student_code&quot;: &quot;2026-0007&quot;,
+      &quot;course&quot;: &quot;BS Information Technology&quot;,
+      &quot;section&quot;: &quot;IT-22&quot;,
+      &quot;task_title&quot;: &quot;Data Structures Field Notes&quot;,
+      &quot;subject&quot;: &quot;CS0045&quot;,
+      &quot;priority&quot;: &quot;low&quot;,
+      &quot;due_at&quot;: &quot;2026-11-23T23:56:16.301448+00:00&quot;,
+      &quot;submitted_at&quot;: &quot;2026-11-24T01:56:16.301448+00:00&quot;,
+      &quot;note&quot;: &quot;Fictional demonstration entry.&quot;
+[Response excerpt truncated]</pre></details></td><td><span class="code">200</span></td><td>20 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">09</td><td><strong>09 Submit at exact deadline</strong><br><code>PUT /api/submissions</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Exact deadline is on time</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;student_id&quot;: 9,
+    &quot;task_id&quot;: 7,
+    &quot;student_name&quot;: &quot;Quintams API Learner&quot;,
+    &quot;student_code&quot;: &quot;QTM-1795651960462&quot;,
+    &quot;course&quot;: &quot;BS Computer Science&quot;,
+    &quot;section&quot;: &quot;QA02&quot;,
+    &quot;task_title&quot;: &quot;QUINTAMS API Expedition&quot;,
+    &quot;subject&quot;: &quot;CS0053&quot;,
+    &quot;priority&quot;: &quot;high&quot;,
+    &quot;due_at&quot;: &quot;2000-01-01T04:00:00+00:00&quot;,
+    &quot;submitted_at&quot;: &quot;2000-01-01T04:00:00+00:00&quot;,
+    &quot;note&quot;: &quot;At the exact deadline.&quot;,
+    &quot;status&quot;: &quot;submitted&quot;
+  }
+}</pre></details></td><td><span class="code">200</span></td><td>131 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">10</td><td><strong>10 Update submission to late</strong><br><code>PUT /api/submissions</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> One second after deadline is late</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;student_id&quot;: 9,
+    &quot;task_id&quot;: 7,
+    &quot;student_name&quot;: &quot;Quintams API Learner&quot;,
+    &quot;student_code&quot;: &quot;QTM-1795651960462&quot;,
+    &quot;course&quot;: &quot;BS Computer Science&quot;,
+    &quot;section&quot;: &quot;QA02&quot;,
+    &quot;task_title&quot;: &quot;QUINTAMS API Expedition&quot;,
+    &quot;subject&quot;: &quot;CS0053&quot;,
+    &quot;priority&quot;: &quot;high&quot;,
+    &quot;due_at&quot;: &quot;2000-01-01T04:00:00+00:00&quot;,
+    &quot;submitted_at&quot;: &quot;2000-01-01T04:00:01+00:00&quot;,
+    &quot;note&quot;: &quot;One second after deadline.&quot;,
+    &quot;status&quot;: &quot;late&quot;
+  }
+}</pre></details></td><td><span class="code">200</span></td><td>40 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">11</td><td><strong>11 Verify dashboard changes</strong><br><code>GET /api/dashboard</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Summary reflects exactly one new assignment and completion</li></ul><h4>Actual response excerpt</h4><pre>{
+  &quot;data&quot;: {
+    &quot;students_total&quot;: 9,
+    &quot;tasks_total&quot;: 7,
+    &quot;assignments_total&quot;: 39,
+    &quot;submitted_total&quot;: 26,
+    &quot;pending_total&quot;: 13,
+    &quot;overdue_total&quot;: 3,
+    &quot;late_total&quot;: 6,
+    &quot;completion_percentage&quot;: 66.7,
+    &quot;due_soon&quot;: [
+      {
+        &quot;id&quot;: 4,
+        &quot;title&quot;: &quot;README Launch Checklist&quot;,
+        &quot;description&quot;: &quot;Rehearse installation and startup from a clean folder using only the README.&quot;,
+        &quot;subject&quot;: &quot;CS0053&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;due_at&quot;: &quot;2026-11-26T04:56:16.301448+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-11-25T23:56:16.681939+00:00&quot;,
+        &quot;assigned_count&quot;: 4,
+        &quot;submitted_count&quot;: 2,
+        &quot;student_ids&quot;: [
+          1,
+          3,
+          5,
+          7
+        ],
+        &quot;completion_percentage&quot;: 50.0
+      },
+      {
+        &quot;id&quot;: 1,
+        &quot;title&quot;: &quot;Postman API Expedition&quot;,
+        &quot;description&quot;: &quot;Verify GET, POST, PUT, and DELETE requests and save the collection results.&quot;,
+        &quot;subject&quot;: &quot;CS0053&quot;,
+        &quot;priority&quot;: &quot;high&quot;,
+        &quot;due_at&quot;: &quot;2026-11-26T23:56:16.301448+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-11-25T23:56:16.303459+00:00&quot;,
+        &quot;assigned_count&quot;: 8,
+        &quot;submitted_count&quot;: 5,
+        &quot;student_ids&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;completion_percentage&quot;: 62.5
+      },
+      {
+        &quot;id&quot;: 3,
+        &quot;title&quot;: &quot;Clean Architecture Blueprint&quot;,
+        &quot;description&quot;: &quot;Explain how the interface, application, domain, and SQLite adapter interact.&quot;,
+        &quot;subject&quot;: &quot;CS0053&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;due_at&quot;: &quot;2026-11-28T23:56:16.301448+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-11-25T23:56:16.581034+00:00&quot;,
+        &quot;assigned_count&quot;: 5,
+        &quot;submitted_count&quot;: 3,
+        &quot;student_ids&quot;: [
+        
+[Response excerpt truncated]</pre></details></td><td><span class="code">200</span></td><td>31 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">12</td><td><strong>12 Verify task progress</strong><br><code>GET /api/tasks/7</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Updating a submission does not duplicate it</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: 7,
+    &quot;title&quot;: &quot;QUINTAMS API Expedition&quot;,
+    &quot;description&quot;: &quot;Disposable record created by the actual Postman collection.&quot;,
+    &quot;subject&quot;: &quot;CS0053&quot;,
+    &quot;priority&quot;: &quot;high&quot;,
+    &quot;due_at&quot;: &quot;2000-01-01T04:00:00+00:00&quot;,
+    &quot;created_at&quot;: &quot;2026-11-26T00:12:41.677780+00:00&quot;,
+    &quot;student_ids&quot;: [
+      9
+    ],
+    &quot;assigned_count&quot;: 1,
+    &quot;submitted_count&quot;: 1,
+    &quot;completion_percentage&quot;: 100.0
+  }
+}</pre></details></td><td><span class="code">200</span></td><td>94 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">13</td><td><strong>13 Update quest preserving submission</strong><br><code>PUT /api/tasks/7</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Retained assignment keeps completion</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;id&quot;: 7,
+    &quot;title&quot;: &quot;QUINTAMS API Expedition Revised&quot;,
+    &quot;description&quot;: &quot;Disposable record created by the actual Postman collection.&quot;,
+    &quot;subject&quot;: &quot;CS0053&quot;,
+    &quot;priority&quot;: &quot;high&quot;,
+    &quot;due_at&quot;: &quot;2000-01-01T04:00:00+00:00&quot;,
+    &quot;created_at&quot;: &quot;2026-11-26T00:12:41.677780+00:00&quot;,
+    &quot;student_ids&quot;: [
+      9
+    ],
+    &quot;assigned_count&quot;: 1,
+    &quot;submitted_count&quot;: 1,
+    &quot;completion_percentage&quot;: 100.0
+  }
+}</pre></details></td><td><span class="code">200</span></td><td>137 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">14</td><td><strong>14 Reset submission</strong><br><code>PUT /api/submissions</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Reset preserves assignment and removes timestamp</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;student_id&quot;: 9,
+    &quot;task_id&quot;: 7,
+    &quot;student_name&quot;: &quot;Quintams API Learner&quot;,
+    &quot;student_code&quot;: &quot;QTM-1795651960462&quot;,
+    &quot;course&quot;: &quot;BS Computer Science&quot;,
+    &quot;section&quot;: &quot;QA02&quot;,
+    &quot;task_title&quot;: &quot;QUINTAMS API Expedition Revised&quot;,
+    &quot;subject&quot;: &quot;CS0053&quot;,
+    &quot;priority&quot;: &quot;high&quot;,
+    &quot;due_at&quot;: &quot;2000-01-01T04:00:00+00:00&quot;,
+    &quot;submitted_at&quot;: null,
+    &quot;note&quot;: &quot;&quot;,
+    &quot;status&quot;: &quot;overdue&quot;
+  }
+}</pre></details></td><td><span class="code">200</span></td><td>74 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">15</td><td><strong>15 Delete student</strong><br><code>DELETE /api/students/9</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Deletion acknowledged</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;deleted&quot;: true
+  }
+}</pre></details></td><td><span class="code">200</span></td><td>77 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">16</td><td><strong>16 Verify cascade</strong><br><code>GET /api/submissions</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Deleted student has no orphan assignments</li></ul><h4>Actual response excerpt</h4><pre>{
+  &quot;data&quot;: [
+    {
+      &quot;student_id&quot;: 3,
+      &quot;task_id&quot;: 5,
+      &quot;student_name&quot;: &quot;Casey Santos&quot;,
+      &quot;student_code&quot;: &quot;2026-0003&quot;,
+      &quot;course&quot;: &quot;BS Information Technology&quot;,
+      &quot;section&quot;: &quot;IT-22&quot;,
+      &quot;task_title&quot;: &quot;Data Structures Field Notes&quot;,
+      &quot;subject&quot;: &quot;CS0045&quot;,
+      &quot;priority&quot;: &quot;low&quot;,
+      &quot;due_at&quot;: &quot;2026-11-23T23:56:16.301448+00:00&quot;,
+      &quot;submitted_at&quot;: null,
+      &quot;note&quot;: &quot;&quot;,
+      &quot;status&quot;: &quot;overdue&quot;
+    },
+    {
+      &quot;student_id&quot;: 8,
+      &quot;task_id&quot;: 5,
+      &quot;student_name&quot;: &quot;Jordan Lim&quot;,
+      &quot;student_code&quot;: &quot;2026-0008&quot;,
+      &quot;course&quot;: &quot;BS Computer Science&quot;,
+      &quot;section&quot;: &quot;CS-23&quot;,
+      &quot;task_title&quot;: &quot;Data Structures Field Notes&quot;,
+      &quot;subject&quot;: &quot;CS0045&quot;,
+      &quot;priority&quot;: &quot;low&quot;,
+      &quot;due_at&quot;: &quot;2026-11-23T23:56:16.301448+00:00&quot;,
+      &quot;submitted_at&quot;: &quot;2026-11-23T21:56:16.301448+00:00&quot;,
+      &quot;note&quot;: &quot;Fictional demonstration entry.&quot;,
+      &quot;status&quot;: &quot;submitted&quot;
+    },
+    {
+      &quot;student_id&quot;: 7,
+      &quot;task_id&quot;: 5,
+      &quot;student_name&quot;: &quot;Riley Flores&quot;,
+      &quot;student_code&quot;: &quot;2026-0007&quot;,
+      &quot;course&quot;: &quot;BS Information Technology&quot;,
+      &quot;section&quot;: &quot;IT-22&quot;,
+      &quot;task_title&quot;: &quot;Data Structures Field Notes&quot;,
+      &quot;subject&quot;: &quot;CS0045&quot;,
+      &quot;priority&quot;: &quot;low&quot;,
+      &quot;due_at&quot;: &quot;2026-11-23T23:56:16.301448+00:00&quot;,
+      &quot;submitted_at&quot;: &quot;2026-11-24T01:56:16.301448+00:00&quot;,
+      &quot;note&quot;: &quot;Fictional demonstration entry.&quot;,
+      &quot;status&quot;: &quot;late&quot;
+    },
+    {
+      &quot;student_id&quot;: 2,
+      &quot;task_id&quot;: 5,
+      &quot;student_name&quot;: &quot;Sam Mendoza&quot;,
+      &quot;student_code&quot;: &quot;2026-0002&quot;,
+      &quot;course&quot;: &quot;BS Computer Science&quot;,
+      &quot;section&quot;: &quot;CS-21&quot;,
+      &quot;task_title&quot;: &quot;Data Structures Field Notes&quot;,
+      &quot;subject&quot;: &quot;CS0045&quot;,
+      &quot;priority&quot;: &quot;low&quot;,
+      &quot;due_at&quot;: &quot;2026-11-23T23:56:16.301448+00:00&quot;,
+      &quot;submitted_at&quot;: &quot;2026-11-23T21:56:16.301448+00:
+[Response excerpt truncated]</pre></details></td><td><span class="code">200</span></td><td>22 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">17</td><td><strong>17 Delete quest</strong><br><code>DELETE /api/tasks/7</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Quest deletion acknowledged</li></ul><h4>Actual response</h4><pre>{
+  &quot;data&quot;: {
+    &quot;deleted&quot;: true
+  }
+}</pre></details></td><td><span class="code">200</span></td><td>15 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">18</td><td><strong>18 Missing student returns 404</strong><br><code>GET /api/students/9</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 404</li><li><span class="pass">Passed</span> Error response has a readable message</li></ul><h4>Actual response</h4><pre>{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;not_found&quot;,
+    &quot;message&quot;: &quot;Student was not found.&quot;
+  }
+}</pre></details></td><td><span class="code">404</span></td><td>17 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">19</td><td><strong>19 Reject blank student name</strong><br><code>POST /api/students</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 400</li><li><span class="pass">Passed</span> Invalid data rejected</li></ul><h4>Actual response</h4><pre>{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;validation_error&quot;,
+    &quot;message&quot;: &quot;name must contain 2 to 100 characters without control characters.&quot;
+  }
+}</pre></details></td><td><span class="code">400</span></td><td>16 ms</td><td><span class="pass">2/2 passed</span></td></tr><tr><td class="number">20</td><td><strong>20 Confirm baseline restored</strong><br><code>GET /api/dashboard</code><details><summary>Assertions and response</summary><ul><li><span class="pass">Passed</span> HTTP 200</li><li><span class="pass">Passed</span> Temporary test records were cleaned up</li></ul><h4>Actual response excerpt</h4><pre>{
+  &quot;data&quot;: {
+    &quot;students_total&quot;: 8,
+    &quot;tasks_total&quot;: 6,
+    &quot;assignments_total&quot;: 38,
+    &quot;submitted_total&quot;: 25,
+    &quot;pending_total&quot;: 13,
+    &quot;overdue_total&quot;: 3,
+    &quot;late_total&quot;: 5,
+    &quot;completion_percentage&quot;: 65.8,
+    &quot;due_soon&quot;: [
+      {
+        &quot;id&quot;: 4,
+        &quot;title&quot;: &quot;README Launch Checklist&quot;,
+        &quot;description&quot;: &quot;Rehearse installation and startup from a clean folder using only the README.&quot;,
+        &quot;subject&quot;: &quot;CS0053&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;due_at&quot;: &quot;2026-11-26T04:56:16.301448+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-11-25T23:56:16.681939+00:00&quot;,
+        &quot;assigned_count&quot;: 4,
+        &quot;submitted_count&quot;: 2,
+        &quot;student_ids&quot;: [
+          1,
+          3,
+          5,
+          7
+        ],
+        &quot;completion_percentage&quot;: 50.0
+      },
+      {
+        &quot;id&quot;: 1,
+        &quot;title&quot;: &quot;Postman API Expedition&quot;,
+        &quot;description&quot;: &quot;Verify GET, POST, PUT, and DELETE requests and save the collection results.&quot;,
+        &quot;subject&quot;: &quot;CS0053&quot;,
+        &quot;priority&quot;: &quot;high&quot;,
+        &quot;due_at&quot;: &quot;2026-11-26T23:56:16.301448+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-11-25T23:56:16.303459+00:00&quot;,
+        &quot;assigned_count&quot;: 8,
+        &quot;submitted_count&quot;: 5,
+        &quot;student_ids&quot;: [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        &quot;completion_percentage&quot;: 62.5
+      },
+      {
+        &quot;id&quot;: 3,
+        &quot;title&quot;: &quot;Clean Architecture Blueprint&quot;,
+        &quot;description&quot;: &quot;Explain how the interface, application, domain, and SQLite adapter interact.&quot;,
+        &quot;subject&quot;: &quot;CS0053&quot;,
+        &quot;priority&quot;: &quot;medium&quot;,
+        &quot;due_at&quot;: &quot;2026-11-28T23:56:16.301448+00:00&quot;,
+        &quot;created_at&quot;: &quot;2026-11-25T23:56:16.581034+00:00&quot;,
+        &quot;assigned_count&quot;: 5,
+        &quot;submitted_count&quot;: 3,
+        &quot;student_ids&quot;: [
+        
+[Response excerpt truncated]</pre></details></td><td><span class="code">200</span></td><td>22 ms</td><td><span class="pass">2/2 passed</span></td></tr></tbody></table></div><footer>All values above come from the retained Newman execution. Expected validation failures such as HTTP 400, 404, or 409 are successful tests when their assertions pass. These are local execution timings, not load-test measurements. This report does not claim a Postman GUI screenshot.<br>Collection: <a href="../postman/TAMaral.postman_collection.json">TAMaral.postman_collection.json</a> · <a href="TEST_REPORT.md">Full testing report</a></footer></main></body></html>

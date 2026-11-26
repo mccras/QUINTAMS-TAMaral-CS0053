@@ -1,0 +1,578 @@
+{
+  "info": {
+    "_postman_id": "3e962844-b056-4e9f-af55-1553c09c7726",
+    "name": "TAMaral by QUINTAMS - Actual API Checks",
+    "description": "Ordered, self-cleaning API checks for the working TAMaral app. Uses fictional temporary data and deterministic historical timestamps. Run on a local test workspace.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('studentCode','QTM-'+Date.now());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('TAMaral is healthy',()=>pm.expect(response.data.status).to.eql('ok'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Snapshot baseline",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/dashboard"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.collectionVariables.set('baseline',JSON.stringify(response.data));",
+              "pm.test('Summary contains real counts',()=>pm.expect(response.data.assignments_total).to.be.a('number'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": \"{{studentCode}}\",\n  \"name\": \"Quintams API Learner\",\n  \"course\": \"BS Computer Science\",\n  \"section\": \"QA01\",\n  \"email\": \"quintams.api@example.test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+              "const response=pm.response.json();",
+              "pm.collectionVariables.set('studentId',response.data.id);",
+              "pm.test('Student ID is normalized',()=>pm.expect(response.data.student_id).to.eql(pm.collectionVariables.get('studentCode')));",
+              "pm.test('New learner starts with no assignments',()=>pm.expect(response.data.assigned_count).to.eql(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Search student",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students?q={{studentCode}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('Search returns the new student only',()=>{pm.expect(response.data.length).to.eql(1);pm.expect(response.data[0].id).to.eql(Number(pm.collectionVariables.get('studentId')));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Reject duplicate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": \"{{studentCode}}\",\n  \"name\": \"Quintams API Learner\",\n  \"course\": \"BS Computer Science\",\n  \"section\": \"QA01\",\n  \"email\": \"quintams.api@example.test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+              "const response=pm.response.json();",
+              "pm.test('Duplicate ID has conflict code',()=>pm.expect(response.error.code).to.eql('conflict'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students/{{studentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": \"{{studentCode}}\",\n  \"name\": \"Quintams API Learner\",\n  \"course\": \"BS Computer Science\",\n  \"section\": \"QA02\",\n  \"email\": \"quintams.api@example.test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('Updated section persisted',()=>pm.expect(response.data.section).to.eql('QA02'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Create assigned quest",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"QUINTAMS API Expedition\",\n  \"subject\": \"CS0053\",\n  \"description\": \"Disposable record created by the actual Postman collection.\",\n  \"priority\": \"high\",\n  \"due_at\": \"2000-01-01T12:00:00+08:00\",\n  \"student_ids\": [\n    {{studentId}}\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+              "const response=pm.response.json();",
+              "pm.collectionVariables.set('taskId',response.data.id);",
+              "pm.test('One student was assigned',()=>pm.expect(response.data.student_ids).to.eql([Number(pm.collectionVariables.get('studentId'))]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Check overdue assignment",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/submissions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "const row=response.data.find(x=>x.student_id===Number(pm.collectionVariables.get('studentId'))&&x.task_id===Number(pm.collectionVariables.get('taskId')));",
+              "pm.test('Historical unsubmitted assignment is overdue',()=>pm.expect(row.status).to.eql('overdue'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Submit at exact deadline",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/submissions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": {{studentId}},\n  \"task_id\": {{taskId}},\n  \"submitted_at\": \"2000-01-01T12:00:00+08:00\",\n  \"note\": \"At the exact deadline.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('Exact deadline is on time',()=>pm.expect(response.data.status).to.eql('submitted'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Update submission to late",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/submissions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": {{studentId}},\n  \"task_id\": {{taskId}},\n  \"submitted_at\": \"2000-01-01T12:00:01+08:00\",\n  \"note\": \"One second after deadline.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('One second after deadline is late',()=>pm.expect(response.data.status).to.eql('late'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Verify dashboard changes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/dashboard"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "const b=JSON.parse(pm.collectionVariables.get('baseline'));",
+              "pm.test('Summary reflects exactly one new assignment and completion',()=>{pm.expect(response.data.students_total).to.eql(b.students_total+1);pm.expect(response.data.tasks_total).to.eql(b.tasks_total+1);pm.expect(response.data.assignments_total).to.eql(b.assignments_total+1);pm.expect(response.data.submitted_total).to.eql(b.submitted_total+1);pm.expect(response.data.pending_total).to.eql(b.pending_total);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Verify task progress",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('Updating a submission does not duplicate it',()=>{pm.expect(response.data.submitted_count).to.eql(1);pm.expect(response.data.completion_percentage).to.eql(100);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Update quest preserving submission",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"QUINTAMS API Expedition Revised\",\n  \"subject\": \"CS0053\",\n  \"description\": \"Disposable record created by the actual Postman collection.\",\n  \"priority\": \"high\",\n  \"due_at\": \"2000-01-01T12:00:00+08:00\",\n  \"student_ids\": [\n    {{studentId}}\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('Retained assignment keeps completion',()=>pm.expect(response.data.submitted_count).to.eql(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Reset submission",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/submissions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": {{studentId}},\n  \"task_id\": {{taskId}},\n  \"submitted_at\": null,\n  \"note\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('Reset preserves assignment and removes timestamp',()=>{pm.expect(response.data.submitted_at).to.eql(null);pm.expect(response.data.status).to.eql('overdue');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Delete student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('Deletion acknowledged',()=>pm.expect(response.data.deleted).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Verify cascade",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/submissions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('Deleted student has no orphan assignments',()=>pm.expect(response.data.filter(x=>x.student_id===Number(pm.collectionVariables.get('studentId')))).to.have.length(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Delete quest",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "pm.test('Quest deletion acknowledged',()=>pm.expect(response.data.deleted).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Missing student returns 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+              "const response=pm.response.json();",
+              "pm.test('Error response has a readable message',()=>pm.expect(response.error.message).to.be.a('string'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Reject blank student name",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"student_id\": \"{{studentCode}}\",\n  \"name\": \" \",\n  \"course\": \"BS Computer Science\",\n  \"section\": \"QA01\",\n  \"email\": \"quintams.api@example.test\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+              "const response=pm.response.json();",
+              "pm.test('Invalid data rejected',()=>pm.expect(response.error.code).to.eql('validation_error'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Confirm baseline restored",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/dashboard"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const response=pm.response.json();",
+              "const b=JSON.parse(pm.collectionVariables.get('baseline'));",
+              "pm.test('Temporary test records were cleaned up',()=>{for(const k of ['students_total','tasks_total','assignments_total','submitted_total','pending_total'])pm.expect(response.data[k],k).to.eql(b[k]);});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+(node:4228) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+TAMaral by QUINTAMS - Actual API Checks
+
+→ 01 Health
+  GET http://127.0.0.1:8765/api/health [200 OK, 517B, 95ms]
+  √  HTTP 200
+  √  TAMaral is healthy
+
+→ 02 Snapshot baseline
+  GET http://127.0.0.1:8765/api/dashboard [200 OK, 2.31kB, 47ms]
+  √  HTTP 200
+  √  Summary contains real counts
+
+→ 03 Create student
+  POST http://127.0.0.1:8765/api/students [201 Created, 778B, 73ms]
+  √  HTTP 201
+  √  Student ID is normalized
+  √  New learner starts with no assignments
+
+→ 04 Search student
+  GET http://127.0.0.1:8765/api/students?q=QTM-1795651960462 [200 OK, 775B, 38ms]
+  √  HTTP 200
+  √  Search returns the new student only
+
+→ 05 Reject duplicate
+  POST http://127.0.0.1:8765/api/students [409 Conflict, 556B, 17ms]
+  √  HTTP 409
+  √  Duplicate ID has conflict code
+
+→ 06 Update student
+  PUT http://127.0.0.1:8765/api/students/9 [200 OK, 773B, 46ms]
+  √  HTTP 200
+  √  Updated section persisted
+
+→ 07 Create assigned quest
+  POST http://127.0.0.1:8765/api/tasks [201 Created, 835B, 42ms]
+  √  HTTP 201
+  √  One student was assigned
+
+→ 08 Check overdue assignment
+  GET http://127.0.0.1:8765/api/submissions [200 OK, 15.01kB, 20ms]
+  √  HTTP 200
+  √  Historical unsubmitted assignment is overdue
+
+→ 09 Submit at exact deadline
+  PUT http://127.0.0.1:8765/api/submissions [200 OK, 867B, 131ms]
+  √  HTTP 200
+  √  Exact deadline is on time
+
+→ 10 Update submission to late
+  PUT http://127.0.0.1:8765/api/submissions [200 OK, 866B, 40ms]
+  √  HTTP 200
+  √  One second after deadline is late
+
+→ 11 Verify dashboard changes
+  GET http://127.0.0.1:8765/api/dashboard [200 OK, 2.31kB, 31ms]
+  √  HTTP 200
+  √  Summary reflects exactly one new assignment and completion
+
+→ 12 Verify task progress
+  GET http://127.0.0.1:8765/api/tasks/7 [200 OK, 832B, 94ms]
+  √  HTTP 200
+  √  Updating a submission does not duplicate it
+
+→ 13 Update quest preserving submission
+  PUT http://127.0.0.1:8765/api/tasks/7 [200 OK, 840B, 137ms]
+  √  HTTP 200
+  √  Retained assignment keeps completion
+
+→ 14 Reset submission
+  PUT http://127.0.0.1:8765/api/submissions [200 OK, 828B, 74ms]
+  √  HTTP 200
+  √  Reset preserves assignment and removes timestamp
+
+→ 15 Delete student
+  DELETE http://127.0.0.1:8765/api/students/9 [200 OK, 500B, 77ms]
+  √  HTTP 200
+  √  Deletion acknowledged
+
+→ 16 Verify cascade
+  GET http://127.0.0.1:8765/api/submissions [200 OK, 14.67kB, 22ms]
+  √  HTTP 200
+  √  Deleted student has no orphan assignments
+
+→ 17 Delete quest
+  DELETE http://127.0.0.1:8765/api/tasks/7 [200 OK, 500B, 15ms]
+  √  HTTP 200
+  √  Quest deletion acknowledged
+
+→ 18 Missing student returns 404
+  GET http://127.0.0.1:8765/api/students/9 [404 Not Found, 549B, 17ms]
+  √  HTTP 404
+  √  Error response has a readable message
+
+→ 19 Reject blank student name
+  POST http://127.0.0.1:8765/api/students [400 Bad Request, 602B, 16ms]
+  √  HTTP 400
+  √  Invalid data rejected
+
+→ 20 Confirm baseline restored
+  GET http://127.0.0.1:8765/api/dashboard [200 OK, 2.31kB, 22ms]
+  √  HTTP 200
+  √  Temporary test records were cleaned up
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                20 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                20 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                41 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 3.6s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 37.72kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 52ms [min: 15ms, max: 137ms, s.d.: 37ms] │
+└─────────────────────────────────────────────────────────────────┘
