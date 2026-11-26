@@ -113,6 +113,7 @@ class CompletionRuleTests(unittest.TestCase):
 
     def test_percentage_is_rounded_to_one_decimal(self):
         self.assertEqual(completion_percentage(1,3), 33.3)
+        self.assertEqual(completion_percentage(1,80), 1.2)  # UI must use this canonical server result.
 
     def test_complete_and_empty_totals(self):
         self.assertEqual(completion_percentage(8,8), 100.0)

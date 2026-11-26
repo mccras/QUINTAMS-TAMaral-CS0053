@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-11-26T00:31:23.219Z",
+  "node": "v24.22.3",
+  "command": "node scripts/test_frontend.cjs",
+  "tests": 4,
+  "failures": 0,
+  "cases": [
+    {
+      "name": "Dashboard uses canonical server completion",
+      "status": "passed"
+    },
+    {
+      "name": "Student directory uses canonical server completion",
+      "status": "passed"
+    },
+    {
+      "name": "Student trail uses canonical server completion",
+      "status": "passed"
+    },
+    {
+      "name": "Quest card uses canonical server completion",
+      "status": "passed"
+    }
+  ]
+}

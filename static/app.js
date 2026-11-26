@@ -91,7 +91,7 @@ function dashboardView() {
   const due = [...active].sort((a,b)=>new Date(a.due_at)-new Date(b.due_at)).slice(0,4);
   const all = state.submissions.length;
   const done = completed(state.submissions);
-  const progress = all ? (done/all)*100 : 0;
+  const progress = pct(d.completion_percentage);
   const onTime = state.submissions.filter(s=>s.status==='submitted').length;
   const late = state.submissions.filter(s=>s.status==='late').length;
   const overdue = state.submissions.filter(s=>s.status==='overdue').length;
@@ -116,7 +116,7 @@ function studentResults() {
   const rows = filteredStudents();
   if (!rows.length) return empty(state.students.length?'No students found.':'Every great grove starts with one learner.',state.students.length?'Try a name, student ID, course, or section.':'Add your first student and help their next milestone take shape.',state.students.length?'':'new-student', 'Add student','users');
   return `<div class="panel table-wrap"><table class="data-table"><caption class="sr-only">Student directory and academic progress</caption><thead><tr><th>Student</th><th>Course / Section</th><th>Assigned</th><th>Progress</th><th>Actions</th></tr></thead><tbody>${rows.map(s=>{
-    const a=studentAssignments(s); const done=completed(a); const progress=a.length?done/a.length*100:0;
+    const a=studentAssignments(s); const done=completed(a); const progress=pct(s.completion_percentage);
     return `<tr><td><div class="student-cell">${avatar(s)}<div><strong>${esc(s.name)}</strong><small>${esc(s.student_id)}</small></div></div></td><td><span class="cell-primary">${esc(s.course)}</span><small class="cell-secondary">${esc(s.section)}</small></td><td><span class="number-pill">${a.length}</span></td><td><div class="row-progress"><div class="bar-track"><span style="width:${pct(progress)}%"></span></div><span>${prettyPct(progress)}%</span></div></td><td><div class="table-actions"><button class="icon-button" data-action="student-submissions" data-id="${s.id}" aria-label="View ${esc(s.name)} assignments" title="View assignments">${icon('trail')}</button><button class="icon-button" data-action="edit-student" data-id="${s.id}" aria-label="Edit ${esc(s.name)}" title="Edit student">${icon('edit')}</button><button class="icon-button danger" data-action="delete-student" data-id="${s.id}" aria-label="Delete ${esc(s.name)}" title="Delete student">${icon('trash')}</button></div></td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
@@ -133,7 +133,7 @@ function taskResults() {
   const rows=filteredTasks();
   if (!rows.length) return empty(state.tasks.length?'No quests in this view.':'Your next milestone is waiting.',state.tasks.length?'Try another search or adjust your filters.':'Create an academic quest, set its deadline, and bring your students along.',state.tasks.length?'':'new-task','Create quest','flag');
   return `<div class="quest-grid">${rows.map(t=>{
-    const assignments=assigned(t),done=completed(assignments),progress=assignments.length?done/assignments.length*100:0;
+    const assignments=assigned(t),done=completed(assignments),progress=pct(t.completion_percentage);
     const members=(t.student_ids||assignments.map(a=>a.student_id)).map(studentById).filter(Boolean);
     const isOverdue=new Date(t.due_at)<new Date()&&done<assignments.length;
     return `<article class="panel quest-card"><div class="quest-top"><span class="quest-subject">${esc(t.subject || 'ACADEMIC QUEST')}</span>${badge(t.priority)}</div><h2>${esc(t.title)}</h2><p class="quest-description">${esc(t.description || 'One more opportunity to learn, create, and grow.')}</p><div class="quest-due${isOverdue?' is-overdue':''}">${icon('calendar')}<span>${esc(fmtDateTime(t.due_at))}</span></div><div class="quest-progress-head"><span>${done} of ${assignments.length} submissions</span><b>${prettyPct(progress)}%</b></div><div class="bar-track"><span style="width:${pct(progress)}%"></span></div><div class="quest-footer"><div class="avatar-stack">${members.slice(0,3).map(s=>avatar(s,true)).join('')}${members.length>3?`<small>+${members.length-3}</small>`:!members.length?'<small>Not assigned yet</small>':''}</div><div class="quest-icons"><button class="icon-button" data-action="edit-task" data-id="${t.id}" aria-label="Edit ${esc(t.title)}" title="Edit quest">${icon('edit')}</button><button class="icon-button danger" data-action="delete-task" data-id="${t.id}" aria-label="Delete ${esc(t.title)}" title="Delete quest">${icon('trash')}</button></div></div><div class="quest-bottom"><button class="text-button" data-action="task-submissions" data-id="${t.id}">View submissions ${icon('arrow')}</button>${done===assignments.length&&done>0?badge('complete','Complete'):isOverdue?badge('overdue'):''}</div></article>`;
@@ -164,7 +164,7 @@ function trailResults() {
   const rows=filteredStudents();
   if (!rows.length) return empty(state.students.length?'No trails found.':'The journey begins with a student.',state.students.length?'Try searching for a different student.':'Add a student and assign a quest to begin their Tamaraw Trail.',state.students.length?'':'new-student','Add student','trail');
   return `<div class="trail-grid">${rows.map(s=>{
-    const a=studentAssignments(s).sort((x,y)=>new Date(x.due_at)-new Date(y.due_at)),done=completed(a),progress=a.length?done/a.length*100:0;
+    const a=studentAssignments(s).sort((x,y)=>new Date(x.due_at)-new Date(y.due_at)),done=completed(a),progress=pct(s.completion_percentage);
     const overdue=a.filter(x=>x.status==='overdue').length;
     const nodes=a.slice(0,8).map((x,i)=>`<span class="trail-node ${x.submitted_at?'done ':''}${esc(x.status)}" title="${esc(x.task_title)} · ${esc(statusLabel(x.status))}" aria-label="${esc(x.task_title)}: ${esc(statusLabel(x.status))}">${x.submitted_at?icon('check'):i+1}</span>${i<Math.min(a.length,8)-1?'<span class="trail-spacer"></span>':''}`).join('');
     return `<article class="panel trail-card"><div class="trail-card-head"><div class="student-cell">${avatar(s)}<div><strong>${esc(s.name)}</strong><small>${esc(s.student_id)} · ${esc(s.course)}</small></div></div><div class="trail-percent">${prettyPct(progress)}<small>%</small></div></div><div class="trail-track" aria-label="${done} of ${a.length} quests submitted">${nodes||'<span class="muted" style="font-size:10px">No quests assigned yet.</span>'}</div><div class="trail-card-meta"><span>${done} of ${a.length} milestones complete${a.length>8?' · first 8 shown':''}</span><span>${a.filter(x=>x.status==='late').length} late</span></div><div class="bar-track"><span style="width:${pct(progress)}%"></span></div><div class="trail-card-bottom"><span class="trail-status">${icon(overdue?'clock':'spark')}${overdue?`${overdue} overdue ${overdue===1?'quest':'quests'}`:done===a.length&&a.length?'All milestones reached':a.length?'Keep the momentum going':'A fresh trail awaits'}</span><button class="text-button" data-action="student-submissions" data-id="${s.id}">View trail ${icon('arrow')}</button></div></article>`;
