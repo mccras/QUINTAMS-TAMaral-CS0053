@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='TAMaral green and gold academic workspace')
+    parser = argparse.ArgumentParser(description='TAMaral by QUINTAMS - green and gold group workspace')
     parser.add_argument('--host', default='127.0.0.1', help='Bind address (default: loopback only)')
     parser.add_argument('--port', type=int, default=8765, help='HTTP port (default: 8765)')
     parser.add_argument('--database', default=str(ROOT / 'data' / 'tamaral.sqlite3'), help='SQLite database file')
@@ -27,7 +27,7 @@ def main(argv=None):
         print(f'Unable to start TAMaral: {exc}', file=sys.stderr)
         return 1
     url = f'http://{args.host}:{args.port}'
-    print(f'TAMaral is ready at {url}', flush=True)
+    print(f'TAMaral by QUINTAMS is ready at {url}', flush=True)
     print(f'Database: {Path(args.database).resolve()}', flush=True)
     print('All demo identities and activity are fictional. Press Ctrl+C to stop.', flush=True)
     if args.open:
