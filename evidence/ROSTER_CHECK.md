@@ -1,11 +1,15 @@
-# QUINTAMS roster verification
+# QUINTAMS roster and position verification
 
-Executed: 2026-11-26T00:32:25.855202+00:00 UTC.
+Executed: 2026-11-26T00:40:42.300232+00:00 UTC.
 
-JavaScript syntax check passed. The actual served /static/app.js contained all five confirmed names, with one Project Manager and four Member entries in the group roster. These were source and HTTP checks; no browser control was used for the final roster update.
+JavaScript syntax and all four frontend regression checks passed after the position update. All five name and position pairs were verified in the application source. The live HTTP source also contained all five updated pairs.
 
-- Cruzin, Renz Andrei
-- Bagaindoc III, Antonio
-- Estrella, Michael Angelo
-- Montes, Dessy Rose
-- Suliguin, Klark Kent
+| Name | Assigned position |
+| --- | --- |
+| Cruzin, Renz Andrei | Project Manager |
+| Bagaindoc III, Antonio | Backend Developer |
+| Estrella, Michael Angelo | API and Database Developer |
+| Montes, Dessy Rose | UI/UX Designer and Frontend Developer |
+| Suliguin, Klark Kent | QA Tester and Documentation Lead |
+
+Positions identify assigned responsibilities; individual completed contributions remain recorded separately in the group checklist.

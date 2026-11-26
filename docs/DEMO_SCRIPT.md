@@ -15,10 +15,10 @@ We are **QUINTAMS**, the five-member group presenting **TAMaral**. Cruzin, Renz 
 | Group member | Suggested speaking area | Explain using their actual contribution |
 | --- | --- | --- |
 | Cruzin, Renz Andrei - Project Manager | Purpose and Mission Control | Problem, requirements, counts, scope, and coordination work. |
-| Bagaindoc III, Antonio - Member | Student Grove | Student CRUD, validation, uniqueness, and persistence. |
-| Estrella, Michael Angelo - Member | Quest Board and submissions | Assignments, deadlines, submission updates, and API behavior. |
-| Montes, Dessy Rose - Member | Interface and Tamaraw Trail | Green and gold design, navigation, responsive behavior, and progress. |
-| Suliguin, Klark Kent - Member | Testing, architecture, and evidence | Real tests, selected TDD cycle, documentation, Git, and limitations. |
+| Bagaindoc III, Antonio - Backend Developer | Student Grove | Student CRUD, validation, uniqueness, and persistence. |
+| Estrella, Michael Angelo - API and Database Developer | Quest Board and submissions | Assignments, deadlines, submission updates, and API behavior. |
+| Montes, Dessy Rose - UI/UX Designer and Frontend Developer | Interface and Tamaraw Trail | Green and gold design, navigation, responsive behavior, and progress. |
+| Suliguin, Klark Kent - QA Tester and Documentation Lead | Testing, architecture, and evidence | Real tests, selected TDD cycle, documentation, Git, and limitations. |
 
 ## Suggested presentation sequence
 

@@ -4,15 +4,15 @@
 
 **QUINTAMS** is our five-member CS0053 project group. We present TAMaral as our academic workspace.
 
-| Name | Provided group role |
+| Name | Assigned position |
 | --- | --- |
 | Cruzin, Renz Andrei | Project Manager |
-| Bagaindoc III, Antonio | Member |
-| Estrella, Michael Angelo | Member |
-| Montes, Dessy Rose | Member |
-| Suliguin, Klark Kent | Member |
+| Bagaindoc III, Antonio | Backend Developer |
+| Estrella, Michael Angelo | API and Database Developer |
+| Montes, Dessy Rose | UI/UX Designer and Frontend Developer |
+| Suliguin, Klark Kent | QA Tester and Documentation Lead |
 
-See [our team record](docs/TEAM.md). The four members' implementation responsibilities and everyone's actual contributions remain to be documented.
+See [our team record](docs/TEAM.md). These positions assign project responsibilities; everyone's actual implementation, testing, and documentation contributions remain to be documented.
 
 TAMaral combines *Tamaraw* and *aral* in an FEU-inspired workspace for student records, academic tasks, and submissions. Its glossy emerald and gold interface includes Mission Control, Student Grove, Quest Board, Submission Checkpoint, and Tamaraw Trail.
 

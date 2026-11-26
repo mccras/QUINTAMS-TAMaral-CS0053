@@ -34,13 +34,13 @@ The presence of a source file, collection, or demo script is not a claim that a 
 
 Our group is **QUINTAMS**, with **exactly five members** as required by the newer announcement. Our roster is recorded below. We will document each member's completed contributions alongside the corresponding source, tests, and documentation.
 
-| Provided role | Name | Actual implementation contribution | Actual testing and documentation contribution |
+| Assigned position | Name | Actual implementation contribution | Actual testing and documentation contribution |
 | --- | --- | --- | --- |
 | Project Manager | Cruzin, Renz Andrei | To be documented | To be documented |
-| Member | Bagaindoc III, Antonio | To be documented | To be documented |
-| Member | Estrella, Michael Angelo | To be documented | To be documented |
-| Member | Montes, Dessy Rose | To be documented | To be documented |
-| Member | Suliguin, Klark Kent | To be documented | To be documented |
+| Backend Developer | Bagaindoc III, Antonio | To be documented | To be documented |
+| API and Database Developer | Estrella, Michael Angelo | To be documented | To be documented |
+| UI/UX Designer and Frontend Developer | Montes, Dessy Rose | To be documented | To be documented |
+| QA Tester and Documentation Lead | Suliguin, Klark Kent | To be documented | To be documented |
 
 **Actual GitHub repository URL:** To be added after publication through your account.
 

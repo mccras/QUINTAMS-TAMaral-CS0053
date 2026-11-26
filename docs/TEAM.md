@@ -4,13 +4,13 @@
 
 We are **QUINTAMS**, a five-member CS0053 project group. Our group has five members:
 
-| Name | Group role |
+| Name | Assigned position |
 | --- | --- |
 | Cruzin, Renz Andrei | Project Manager |
-| Bagaindoc III, Antonio | Member |
-| Estrella, Michael Angelo | Member |
-| Montes, Dessy Rose | Member |
-| Suliguin, Klark Kent | Member |
+| Bagaindoc III, Antonio | Backend Developer |
+| Estrella, Michael Angelo | API and Database Developer |
+| Montes, Dessy Rose | UI/UX Designer and Frontend Developer |
+| Suliguin, Klark Kent | QA Tester and Documentation Lead |
 
 We will record individual implementation, testing, and documentation contributions in the [deliverable checklist](DELIVERABLE_CHECKLIST.md) as work is completed.
 

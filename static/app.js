@@ -261,10 +261,10 @@ function resetDialog(studentId,taskId) {
 function aboutTeamDialog() {
   const roster = [
     ['Cruzin, Renz Andrei','Project Manager'],
-    ['Bagaindoc III, Antonio','Member'],
-    ['Estrella, Michael Angelo','Member'],
-    ['Montes, Dessy Rose','Member'],
-    ['Suliguin, Klark Kent','Member']
+    ['Bagaindoc III, Antonio','Backend Developer'],
+    ['Estrella, Michael Angelo','API and Database Developer'],
+    ['Montes, Dessy Rose','UI/UX Designer and Frontend Developer'],
+    ['Suliguin, Klark Kent','QA Tester and Documentation Lead']
   ];
   openDialog('Five Tamaraws. One FEUture.',`<div class="quintams-intro"><span class="quintams-lettermark">Q<span>5</span></span><div><p class="eyebrow">THE GROUP BEHIND TAMARAL</p><strong>QUINTAMS</strong><p>Our five-member group. One shared academic workspace.</p></div></div><p class="dialog-description">TAMaral brings our green-and-gold vision to student information, academic quests, and submission progress. We move forward as a group, one milestone at a time.</p><h3 class="team-roles-heading">Our five-member group</h3><p class="team-roles-note">Project Manager: Cruzin, Renz Andrei.</p><ol class="team-roles">${roster.map(([name,role],index)=>`<li><span>${String(index+1).padStart(2,'0')}</span><div><strong>${esc(name)}</strong><small>${esc(role)}</small></div></li>`).join('')}</ol><div class="dialog-actions"><button class="button gold" data-action="close-dialog">${icon('check')}Back to our workspace</button></div>`,'TAMARAL BY QUINTAMS');
 }
